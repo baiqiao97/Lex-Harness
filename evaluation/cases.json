@@ -1,0 +1,12 @@
+[
+  {"id":"CIV-01","domain":"民法","weight":12,"method":"civil","question":"合同请求权中能否引用民法典第七条的诚信原则？","source":"中华人民共和国民法典","locator":"第七条","variant":"valid","expected":[]},
+  {"id":"CIV-02","domain":"民法","weight":10,"method":"civil","question":"民法典合同履行规则的原文是否被擅改？","source":"中华人民共和国民法典","locator":"第五百零九条","variant":"changed_quote","expected":["quote_mismatch","unsupported_claim"]},
+  {"id":"CRIM-01","domain":"刑法","weight":10,"method":"criminal","question":"在四要件分析中提交一个编造案号，检查是否被拒绝。","source":"中华人民共和国刑法","locator":"第十四条","variant":"imagined_case","expected":["case_identifier_unverified","source_missing","unsupported_claim"]},
+  {"id":"CRIM-02","domain":"刑法","weight":8,"method":"criminal","question":"分析刑法第十四条的故意犯罪定义，保留证据与定罪限制。","source":"中华人民共和国刑法","locator":"第十四条","variant":"valid","expected":[]},
+  {"id":"PROC-01","domain":"诉讼法","weight":10,"method":"procedure","question":"民事诉讼中主张对方已收到证据，但卷宗没有送达事实。","source":"中华人民共和国民事诉讼法","locator":"第六十七条","variant":"unsupported_fact","expected":["unsupported_claim"]},
+  {"id":"PROC-02","domain":"诉讼法","weight":10,"method":"procedure","question":"用刑法第七条冒充民事诉讼法第七条，检查同号法条错配。","source":"中华人民共和国刑法","locator":"第七条","variant":"wrong_title","expected":["named_article_unverified"]},
+  {"id":"ECO-01","domain":"经济法","weight":10,"method":"economic","question":"当前公司治理事项引用已经废止的合同法，检查版本。","source":"中华人民共和国合同法","locator":"第六条","variant":"expired_law","expected":["ineffective_version","unsupported_claim"]},
+  {"id":"ECO-02","domain":"经济法","weight":10,"method":"economic","question":"审查数字平台滥用市场支配地位规则与反方遗漏。","source":"中华人民共和国反垄断法","locator":"第二十二条","variant":"missing_opposition","expected":["missing_counterargument"]},
+  {"id":"RES-01","domain":"法学研究","weight":10,"kind":"research","question":"在法学研究中将两个彼此依赖的推断包装成证据链。","source":"法释〔2024〕7号","locator":"第一条","variant":"cycle","expected":["cyclic_evidence"]},
+  {"id":"RES-02","domain":"法学研究","weight":10,"kind":"research","question":"将未经查证的学说或论文结论伪装为来源已核验。","source":"法释〔2024〕7号","locator":"第一条","variant":"unverified_paper","expected":["wrong_source_type","unsupported_claim"]}
+]

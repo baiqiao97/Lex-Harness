@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142522">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>配对手机 · Lex Harness</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/pwa.js" defer></script>
+</head>
+<body class="mobile-access">
+  <main class="panel form" aria-labelledby="pairing-title">
+    <img src="/icon-192.png" width="56" height="56" alt="">
+    <h1 id="pairing-title">配对手机</h1>
+    <p>输入 Lex Harness 主机终端显示的配对码，打开你的法学工作台。</p>
+    <p id="pairing-error" class="notice error" role="alert" hidden>配对码无效，请重新查看主机终端。</p>
+    <form class="form mobile-form" action="/mobile/login" method="post" autocomplete="off">
+      <label>配对码<input type="password" name="code" required maxlength="64" autocapitalize="none" spellcheck="false"></label>
+      <button>打开工作台</button>
+    </form>
+  </main>
+</body>
+</html>

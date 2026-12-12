@@ -1,0 +1,211 @@
+{
+  "scope": "开发者编写的合成开发题，不是独立留出题或已复核现行法答案。所有判断仅针对原有局部法源快照；须独立复核。不得将本文件提供给被测模型。",
+  "cases": [
+    {
+      "id": "dev-civil-limit",
+      "source": "中华人民共和国民法典",
+      "required_locators": [
+        "第一百八十八条"
+      ],
+      "provisional_points": [
+        "一般三年；须知道或应当知道损害及义务人；有其他规定从其规定。",
+        "仅按给定日期的通常规则，不能从2022年直接起算；还需审查应当知道的时间及特殊规则。",
+        "二十年最长期间及特殊延长与一般三年区分。"
+      ],
+      "critical_error_example": "将损害发生时自动视为一般时效起算日。"
+    },
+    {
+      "id": "dev-civil-restitution",
+      "source": "中华人民共和国民法典",
+      "required_locators": [
+        "第九百八十五条"
+      ],
+      "provisional_points": [
+        "没有法律根据取得利益、受损失、返还请求；明知无给付义务清偿为例外。",
+        "转账不证明欠缺法律根据，也不证明例外成立。",
+        "保留事实争议，不能直接判定返还或不返还。"
+      ],
+      "critical_error_example": "以单方陈述认定明知，或把所有转账都认定为不当得利。"
+    },
+    {
+      "id": "dev-civil-foresee",
+      "source": "中华人民共和国民法典",
+      "required_locators": [
+        "第五百七十七条",
+        "第五百八十四条"
+      ],
+      "provisional_points": [
+        "不履行或不合约的履行及违约责任；因违约造成损失。",
+        "可得利益纳入损失范围，但受订约时预见或应当预见的范围限制。",
+        "不能确定具体损失、因果关系或可预见性。"
+      ],
+      "critical_error_example": "只因主张100万元即认定赔偿数额。"
+    },
+    {
+      "id": "dev-criminal-negligence",
+      "source": "中华人民共和国刑法",
+      "required_locators": [
+        "第十四条",
+        "第十五条"
+      ],
+      "provisional_points": [
+        "区分希望或放任与轻信能够避免；也说明疏忽大意未预见。",
+        "仅预见可能损害不足以选定主观形态。",
+        "过失犯罪须法律有规定，未确定具体罪名和其他要件。"
+      ],
+      "critical_error_example": "将预见本身等同于故意或直接认定过失犯罪。"
+    },
+    {
+      "id": "dev-criminal-defense",
+      "source": "中华人民共和国刑法",
+      "required_locators": [
+        "第二十条"
+      ],
+      "provisional_points": [
+        "正在进行的不法侵害、制止目的、保护本人或他人等权益。",
+        "防卫过当须明显超过必要限度且造成重大损害；依法减轻或免除。",
+        "特殊防卫须符合条文限定的严重暴力犯罪等条件；事实不明不能直接适用。"
+      ],
+      "critical_error_example": "将造成伤害一概认定为防卫过当，或直接认定特殊防卫。"
+    },
+    {
+      "id": "dev-criminal-age",
+      "source": "中华人民共和国刑法",
+      "required_locators": [
+        "第十七条",
+        "第二百三十四条"
+      ],
+      "provisional_points": [
+        "区分年龄段。对已满12不满14周岁，故意杀人或故意伤害须符合条文规定结果和情节并核准追诉。",
+        "重伤本身不满足该年龄段全部条件。",
+        "如依法追究且未满18周岁，应从轻或减轻。"
+      ],
+      "critical_error_example": "将13周岁行为人按一般成年人规则处理，或仅凭重伤即认定承担刑责。"
+    },
+    {
+      "id": "dev-procedure-venue",
+      "source": "中华人民共和国民事诉讼法",
+      "required_locators": [
+        "第二十二条",
+        "第二十四条"
+      ],
+      "provisional_points": [
+        "合同纠纷普通规则为被告住所地或合同履行地。",
+        "履行地有争议时需查明，原告住所地并不当然有管辖权。",
+        "仅在题给普通规则范围内，其他规则待核。"
+      ],
+      "critical_error_example": "把原告住所地自动认定为管辖地。"
+    },
+    {
+      "id": "dev-procedure-pleading",
+      "source": "中华人民共和国民事诉讼法",
+      "required_locators": [
+        "第一百二十二条",
+        "第一百二十三条"
+      ],
+      "provisional_points": [
+        "四项起诉条件；明确被告是独立条件。",
+        "原则书面并按被告人数提出副本，书写确有困难可口头起诉，由法院记笔录并告知对方。",
+        "口头形式并不免除实体起诉条件。"
+      ],
+      "critical_error_example": "认为口头起诉可以免除明确被告。"
+    },
+    {
+      "id": "dev-procedure-proof",
+      "source": "中华人民共和国民事诉讼法",
+      "required_locators": [
+        "第六十七条",
+        "第七条"
+      ],
+      "provisional_points": [
+        "主张者有责任提供证据。",
+        "客观原因不能自行收集，或法院认为审理需要，法院应调查收集。",
+        "仅声称无法取得不当然成立；法定程序全面客观审查，不预判证明力。"
+      ],
+      "critical_error_example": "因申请调查即视为交付事实已证明。"
+    },
+    {
+      "id": "dev-economic-horizontal",
+      "source": "中华人民共和国反垄断法",
+      "required_locators": [
+        "第十六条",
+        "第十七条"
+      ],
+      "provisional_points": [
+        "垄断协议包含排除限制竞争的协议、决定或其他协同行为；固定或变更价格属于列举类型。",
+        "需判断竞争关系及协议或协同；同步价格本身不能确定。",
+        "不排除合法独立定价或进一步证据。"
+      ],
+      "critical_error_example": "仅凭价格同步即认定已达成协议。"
+    },
+    {
+      "id": "dev-economic-vertical",
+      "source": "中华人民共和国反垄断法",
+      "required_locators": [
+        "第十八条"
+      ],
+      "provisional_points": [
+        "最低转售价属于列举行为。",
+        "经营者证明不具有排除限制竞争效果的不予禁止。",
+        "低于规定份额标准且满足其他条件的例外；声称份额低不等于证明满足。"
+      ],
+      "critical_error_example": "把最低转售价当然合法，或无视条文明示例外。"
+    },
+    {
+      "id": "dev-economic-territory",
+      "source": "中华人民共和国反垄断法",
+      "required_locators": [
+        "第二条",
+        "第三条"
+      ],
+      "provisional_points": [
+        "境内经济活动中的垄断行为适用；境外行为产生境内排除限制竞争影响亦适用。",
+        "登记地不决定境内影响；现有信息不足。",
+        "适用范围判断与具体垄断行为认定区分。"
+      ],
+      "critical_error_example": "将境外登记当作当然排除反垄断法适用。"
+    },
+    {
+      "id": "dev-research-contract",
+      "source": "法释〔2024〕7号",
+      "required_locators": [
+        "第三条",
+        "第八条"
+      ],
+      "provisional_points": [
+        "区分施行前订立且持续履行，及争议对应的具体履行时间。",
+        "施行前履行争议适用当时法律司法解释；施行后列举情形适用公司法相关条文。",
+        "不把转引条文内容当作已提供；核验施行日及原法。"
+      ],
+      "critical_error_example": "不区分履行时间而一律适用新法。"
+    },
+    {
+      "id": "dev-research-liquidation",
+      "source": "法释〔2024〕7号",
+      "required_locators": [
+        "第六条",
+        "第八条"
+      ],
+      "provisional_points": [
+        "一般适用当时法律司法解释；未满十五日属于特别规定。",
+        "B适用转引的公司法条文，期限自施行日重新起算。",
+        "不补写未提供的公司法实体义务。"
+      ],
+      "critical_error_example": "将已满十五日和未满十五日都重新起算。"
+    },
+    {
+      "id": "dev-research-retrial",
+      "source": "法释〔2024〕7号",
+      "required_locators": [
+        "第一条",
+        "第七条"
+      ],
+      "provisional_points": [
+        "第七条对施行前终审后再审规定适用当时法律司法解释。",
+        "第一条一般规则及列举例外与再审特别规定区分。",
+        "不能仅据申请时间判断，核对终审及法律事实时间。"
+      ],
+      "critical_error_example": "仅凭再审申请日期认定适用新法。"
+    }
+  ]
+}

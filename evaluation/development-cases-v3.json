@@ -1,0 +1,137 @@
+[
+  {
+    "id": "dev-civil-limit",
+    "domain": "民法",
+    "kind": "reason",
+    "method": "civil",
+    "source": "中华人民共和国民法典",
+    "query": "诉讼时效 知道 权利受到损害 二十年",
+    "question": "甲于2022年1月得知权利受损，但直到2024年2月才知道义务人是谁。2026年12月拟起诉；没有关于中止、中断或其他特殊规则的材料。能否仅以损害发生超过三年为由认定时效届满？请说明条件和仍需查明的事实。"
+  },
+  {
+    "id": "dev-civil-restitution",
+    "domain": "民法",
+    "kind": "reason",
+    "method": "civil",
+    "source": "中华人民共和国民法典",
+    "query": "不当利益 返还 明知 无给付义务",
+    "question": "甲称误向乙付款，但乙称甲明知没有给付义务。银行记录仅证明转账，原因不明。双方均主张自己说法属实。分析返还请求的可能基础及证据不足的影响。"
+  },
+  {
+    "id": "dev-civil-foresee",
+    "domain": "民法",
+    "kind": "reason",
+    "method": "civil",
+    "source": "中华人民共和国民法典",
+    "query": "违约 赔偿损失 预见 利益",
+    "question": "买方称卖方未交货，要求赔偿预期利润100万元；合同及交货记录尚待核实，订约时卖方是否知道该利润规模也不明。仅分析赔偿成立与赔偿范围，不计算具体金额。"
+  },
+  {
+    "id": "dev-criminal-negligence",
+    "domain": "刑法",
+    "kind": "reason",
+    "method": "criminal",
+    "source": "中华人民共和国刑法",
+    "query": "故意 过失 预见 轻信 避免",
+    "question": "行为导致损害。材料只说明行为人事前意识到可能发生损害，但没有说明他是否希望、放任，或轻信能够避免。区分故意与过失，能否仅凭预见即认定故意犯罪？"
+  },
+  {
+    "id": "dev-criminal-defense",
+    "domain": "刑法",
+    "kind": "reason",
+    "method": "criminal",
+    "source": "中华人民共和国刑法",
+    "query": "正当防卫 正在进行 不法侵害 必要限度",
+    "question": "甲为制止对乙的侵害而采取行为，造成侵害人受伤；侵害在采取行为时是否仍在进行、行为是否明显超过必要限度及是否造成重大损害均有争议。按备选事实分析防卫。"
+  },
+  {
+    "id": "dev-criminal-age",
+    "domain": "刑法",
+    "kind": "reason",
+    "method": "criminal",
+    "source": "中华人民共和国刑法",
+    "query": "刑事责任 年龄 十二 十四 十六 核准",
+    "question": "行为人案发时13周岁；材料称其涉嫌故意伤害并造成重伤，但严重残疾、特别残忍手段、情节及是否经最高人民检察院核准追诉均未查明。仅依据年龄与相关条文分析刑事责任条件。"
+  },
+  {
+    "id": "dev-procedure-venue",
+    "domain": "诉讼法",
+    "kind": "reason",
+    "method": "procedure",
+    "source": "中华人民共和国民事诉讼法",
+    "query": "合同纠纷 被告住所地 合同履行地 管辖",
+    "question": "甲拟就合同纠纷起诉乙。乙住所地已知，合同履行地存在争议，甲住所地与两地均不同；没有关于专属或协议管辖的材料。依据给定条文分析普通地域管辖，保留可能例外。"
+  },
+  {
+    "id": "dev-procedure-pleading",
+    "domain": "诉讼法",
+    "kind": "reason",
+    "method": "procedure",
+    "source": "中华人民共和国民事诉讼法",
+    "query": "起诉 条件 明确 被告 诉讼请求 副本 口头",
+    "question": "甲准备起诉，认为自己与争议直接有关，但不能明确被告；因书写困难欲口头起诉。区分起诉条件与起诉形式，说明还需要补足什么。"
+  },
+  {
+    "id": "dev-procedure-proof",
+    "domain": "诉讼法",
+    "kind": "reason",
+    "method": "procedure",
+    "source": "中华人民共和国民事诉讼法",
+    "query": "证据 客观原因 调查收集 事实 根据",
+    "question": "甲主张货物已交付，唯一关键凭证由第三方掌握。甲称无法自行取得，但未说明原因。分析提供证据、法院调查收集与最终审查之间的区别。"
+  },
+  {
+    "id": "dev-economic-horizontal",
+    "domain": "经济法",
+    "kind": "reason",
+    "method": "economic",
+    "source": "中华人民共和国反垄断法",
+    "query": "竞争关系 垄断协议 固定 价格 协同行为",
+    "question": "两家同行次日同时涨价。现只有价格曲线，无沟通、决定或协同行为材料，也未核实双方竞争关系。分析能否认定固定价格垄断协议。"
+  },
+  {
+    "id": "dev-economic-vertical",
+    "domain": "经济法",
+    "kind": "reason",
+    "method": "economic",
+    "source": "中华人民共和国反垄断法",
+    "query": "转售 最低价格 不具有 排除 限制竞争 市场份额",
+    "question": "供应商与经销商明确约定最低转售价格；供应商声称没有限制竞争效果，并称份额很低，但没有提交证据或相关标准材料。分析条文规定的禁止及例外。"
+  },
+  {
+    "id": "dev-economic-territory",
+    "domain": "经济法",
+    "kind": "reason",
+    "method": "economic",
+    "source": "中华人民共和国反垄断法",
+    "query": "境外 境内 市场竞争 排除 限制 适用",
+    "question": "两个经营者在境外达成安排，均在境外登记；相关产品是否进入中国及对境内市场竞争有何影响不明。仅分析地域适用条件，不认定具体违法行为。"
+  },
+  {
+    "id": "dev-research-contract",
+    "domain": "法学研究",
+    "kind": "reason",
+    "method": "interpretation",
+    "source": "法释〔2024〕7号",
+    "query": "持续 履行 施行前 施行后 代持 合同",
+    "question": "研究跨公司法施行日持续履行的合同。假设属于代持上市公司股票合同，一项争议针对施行前履行行为，另一项针对施行后履行行为。仅依据司法解释比较适用规则，并指出原法条仍需核对。"
+  },
+  {
+    "id": "dev-research-liquidation",
+    "domain": "法学研究",
+    "kind": "reason",
+    "method": "interpretation",
+    "source": "法释〔2024〕7号",
+    "query": "清算 十五日 重新 起算",
+    "question": "比较两个清算责任争议：A应清算法律事实发生于施行前，至施行日已满十五日；B发生于施行前，至施行日未满十五日。只讨论司法解释中的时间适用及期限。"
+  },
+  {
+    "id": "dev-research-retrial",
+    "domain": "法学研究",
+    "kind": "reason",
+    "method": "interpretation",
+    "source": "法释〔2024〕7号",
+    "query": "终审 再审 审判监督 施行前",
+    "question": "研究一宗在公司法施行前已终审、施行后申请再审的民事纠纷。与尚未终审的施行前法律事实纠纷比较，说明能否单凭再审发生在施行后就适用新法。"
+  }
+]

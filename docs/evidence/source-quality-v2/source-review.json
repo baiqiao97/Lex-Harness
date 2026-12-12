@@ -1,0 +1,376 @@
+{
+  "date": "2026-12-12",
+  "scope": "assistant visual comparison, not independent human attestation; no later validity guarantee",
+  "sources": [
+    {
+      "source": "中华人民共和国民法典",
+      "version": "2020 年公布文本 · 镜像修订 2590895 · 摘录校订 1",
+      "checked_url": "https://www.mee.gov.cn/home/ztbd/2022/sthjpf/fgbzjd/202405/t20240513_1073122.shtml",
+      "method": "visual comparison ignoring layout whitespace",
+      "passages": [
+        {
+          "locator": "第六条",
+          "sha256": "b47b5d6afa787811fbfddadf32b121ebf922f75237a042cbf31ee372cc0fdee5",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第七条",
+          "sha256": "f8cd3aa92c1f42cb5c9ed8e3042127ae6b7b518885f115909d6358dfc8828377",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第八条",
+          "sha256": "6c2c38cf3802e2a0cdb4fb6520906e5218d8b2f00de33a85813de54f479215c5",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第一百八十八条",
+          "sha256": "f9a93eb819dc23df7e9c671b2eae5cc737cfb15ee09162b6b08c77d22093e3fe",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第四百六十五条",
+          "sha256": "076d0157219c38f1052711298971db0033a6a81ad4f73f7837aa79a8217e4b91",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第四百六十七条",
+          "sha256": "72a4e60ba71050ed14771621218f3690d02d6a39bf1be07c45ff1ce62452fc32",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第五百零九条",
+          "sha256": "7f07ae4c556eebbd23e7678fc7283a9012f1147fdfcb9c7470bf2cf4c96d00fc",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第五百七十七条",
+          "sha256": "63830fce1ceaa48f33111eed528495103eb3515ebb5795ccd33bab0119fe6ed2",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第五百八十四条",
+          "sha256": "222cb57fb84a88eb67a169fc22306488665d1f195621491ef9f344039875a682",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第九百八十五条",
+          "sha256": "d5a58029aa14fe1ef5287668e733376950438053dbbf1291a8afa3b1dd7e67d4",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第一千一百六十五条",
+          "sha256": "ec5e787d4a6d00a80a83edb8099f51518c4dcc39723e9d5ae847a78c59879e05",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第一千二百六十条",
+          "sha256": "a31ef55417696bde9c53398610bb33e27a7e6a49a5cafc1dc78ed21fa24b6c4c",
+          "status": "matched_visible_official_text"
+        }
+      ]
+    },
+    {
+      "source": "中华人民共和国合同法",
+      "version": "1999 年公布文本 · 镜像修订 8730201 · 摘录校订 1",
+      "checked_url": "https://www.gqb.gov.cn/news/2019/0605/46367.shtml",
+      "method": "visual comparison ignoring layout whitespace",
+      "passages": [
+        {
+          "locator": "第六条",
+          "sha256": "f10c4289640bb03a8c444284da759fa49cd2c3dab2a7b48863a110047eb69b77",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第八条",
+          "sha256": "07020a9d17e95a36bf35d127a98277a284ace3211708ae7c82254342951c187d",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第六十条",
+          "sha256": "bb50149c99ea2962281d323567d0bd63da507d76255aee8dab0c73bcfb7e7fe0",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第一百零七条",
+          "sha256": "63830fce1ceaa48f33111eed528495103eb3515ebb5795ccd33bab0119fe6ed2",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第一百一十三条",
+          "sha256": "df67a8d8f9f595f90439b03e7f8a1b29e9998d065e2267c0e3b5d6cc424b9093",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第四百二十八条",
+          "sha256": "84305aa8095fb554a1e1f2ea8d410a9b483c44c73eeb7704b59878121dee084d",
+          "status": "matched_visible_official_text"
+        }
+      ]
+    },
+    {
+      "source": "中华人民共和国民事诉讼法",
+      "version": "2023 年修正版本 · 镜像修订 2445434",
+      "checked_url": "https://ipc.court.gov.cn/zh-cn/news/view-6231.html",
+      "method": "visual comparison ignoring layout whitespace",
+      "passages": [
+        {
+          "locator": "第七条",
+          "sha256": "f389d2e765776e1bd85d5ad333cba92942ab56c9844320b6b932020811093ae5",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第十三条",
+          "sha256": "55df592a47bcad5964f0ccbfe5bbe86365c42fb8b99d3e63c7317fa2b3e3108e",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第十八条",
+          "sha256": "d53039a5042078f85b0624d712317bfeca1eb1679a4eed00f41eb0d7c5062e2f",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第二十二条",
+          "sha256": "20c4576acbe194d2cfccf54d19ef7fb04e19d933516106b235fbaf2669991500",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第二十四条",
+          "sha256": "2a38544591fdd096e6bd9bc927c3b9afa66a153d9f7b8a724436ac45d6a48a5f",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第六十七条",
+          "sha256": "c1195e79c17882c3f5f4f1ff3ebaf2c3fd60b137dcbf16fa5ea92dde97cda594",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第一百二十二条",
+          "sha256": "f83ce4dfcc117db6e21b2cc2b7352f0f6939757232a09698393a283eabf30dcf",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第一百二十三条",
+          "sha256": "2d6b062dbb20dbe8f3f5cb24b8785b22977b26a89da1984aca25a8aa77562eab",
+          "status": "matched_visible_official_text"
+        }
+      ]
+    },
+    {
+      "source": "中华人民共和国刑法",
+      "version": "包含刑法修正案（十二）的 2024 年汇编 · 镜像修订 2604142",
+      "checked_url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html",
+      "method": "visual comparison ignoring layout whitespace",
+      "passages": [
+        {
+          "locator": "第三条",
+          "sha256": "f7878c3dbf74c725d4e52f35ba36217eee7fb5fa2ca106716e9ac1e983c7355b",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第五条",
+          "sha256": "82239d7fe706c8b291b9a6acc82e08100a0a19f54fe0c2c8ad948288d8bb5bef",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第七条",
+          "sha256": "5f7b6f67f344ba8b7331b74db87f6786c0831274960515adf9bc52df66354c1d",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第十二条",
+          "sha256": "78c0b63789218c8a42d2071f26b34cd4f62caa6223c259f5bf4c221304be5ef9",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第十三条",
+          "sha256": "f4c2924b34f55e553f66a4cd0cfdfd331c6e51c9c556495368047cc434601ddb",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第十四条",
+          "sha256": "283c81f25bc39275256a80911f26ba8e5647fda56e422b818cac9adb59b335cf",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第十五条",
+          "sha256": "f6f4bb5d89d6c8a9a6edfe3304f6f5813a95b4b4a643949e9a6afcef5b2bed7a",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第十七条",
+          "sha256": "4150f449eb2ecb21a6fa27c4f721df604eb5c695e658f2ba77bd9688e6a0a8f0",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第二十条",
+          "sha256": "6721dc2a4d1ee1a9db94b8020a0c684fe495b98c007728c4511bbae1631e43d8",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第二百三十四条",
+          "sha256": "9860caf599efbdb2ff296adb4fdb9da72c631fc65a4395d8ae1825ec4747924a",
+          "status": "matched_visible_official_text"
+        }
+      ]
+    },
+    {
+      "source": "中华人民共和国反垄断法",
+      "version": "2022 年修正版本 · 镜像修订 2199485",
+      "checked_url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5211771/content.html",
+      "method": "visual comparison ignoring layout whitespace",
+      "passages": [
+        {
+          "locator": "第二条",
+          "sha256": "d576397cfbc05215e1daa8e5c7bd34f948fc2912d2f913529c311d04c9a62c6f",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第三条",
+          "sha256": "46bbc0cad475d0c35dd5305f97e570b22c334d0fe427e721fb7306dfca5f0515",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第七条",
+          "sha256": "d2ed4dd9cfd699741e5a554f6d9a67125d1572b331866e0003f2e75a3b3bafdc",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第九条",
+          "sha256": "0da5deb47c12b869526ad6918576fe93297097e12156ee9f3f66dd14c649ec38",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第十五条",
+          "sha256": "f2a7ff5ccb6a1f6d0a49f598a33abdb54e98328062873af5dd99c8b1e386fa05",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第十六条",
+          "sha256": "68a8e48f19d5ed79e21315641947ddf81dca473975cd69bab668eb3775653cf2",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第十七条",
+          "sha256": "22d6984ef6921a8b90bd77d2cd8cbb8b7d09421c876b44fae09f46ebe6f36c9a",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第十八条",
+          "sha256": "5d05d05d477caf0aa2b5bb3defefbbb58575ec83fd5e28e6b745defcad5e0f9e",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第二十二条",
+          "sha256": "7d735a4e4d8456c0054e8f6d80377aa0d8419ab6c4cdfc607e2c82602834dc6f",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第二十三条",
+          "sha256": "ace48eab2bfb6357507cb4b8910916c2ee9edc7b2823ae96400a0014b2145f33",
+          "status": "matched_visible_official_text"
+        }
+      ]
+    },
+    {
+      "source": "法释〔2024〕7号",
+      "version": "2024 年官方公布文本",
+      "checked_url": "https://www.court.gov.cn/fabu/xiangqing/436481.html",
+      "method": "visual comparison ignoring layout whitespace",
+      "passages": [
+        {
+          "locator": "第一条",
+          "sha256": "b9baa7d8b374454e480c034946eeaf150e11f662d43dffeb48191963452f0f52",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第二条",
+          "sha256": "eee05c2a0166e6ae7b679c9153004de0bc3086b2bd62c2889f339e9ae1ee30bb",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第三条",
+          "sha256": "532ddb4b86c71f8549efd264a5b4291efd891a6777bbfc356403b53c821f1696",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第四条",
+          "sha256": "f8841238d0855056a912a2da8c066792654672e2eb36d5aa58a48cd0e7b2f12e",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第五条",
+          "sha256": "e97c460468e64164080b8cd505e8fe6bec13eb04a8eefd0ee7c5877ab13f4979",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第六条",
+          "sha256": "f1aed97fe589c85e5530f1dc8dcb2a4157346fdde3a1449c620c061e0418c6f7",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第七条",
+          "sha256": "84aefaaceb9fb400a011b893ecd0459dc62efd65e6697ed1b13c553c7f17f580",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第八条",
+          "sha256": "be0a5439951c4ace33e1f0c10b8ac269adc9aae7926dcb7cf9324f371e87a29e",
+          "status": "matched_visible_official_text"
+        }
+      ]
+    },
+    {
+      "source": "中华人民共和国著作权法",
+      "version": "2020 年第三次修正文本 · 中国政府网刊载",
+      "checked_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+      "method": "visual comparison ignoring layout whitespace",
+      "passages": [
+        {
+          "locator": "第一条",
+          "sha256": "b63e82fdbea7e35eb2ae81163d2901535823bbd928dbe9f2fb9968166bb9b63f",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第二条",
+          "sha256": "ff633f50cdca19a0cf8b80d44a789fd606f44f0fcdc2abb9b91027c97079535a",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第三条",
+          "sha256": "654444e9a2b6a271be987238d06fbc84808321342d3d0fde2741ac3d68f5f7f6",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第四条",
+          "sha256": "576bc4c0c0a0b0b01dd49021648a1dddfd2174b21ee3941b1ebcdaa54e0de3e8",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第五条",
+          "sha256": "c931fd549d437fb679bbeba00207ec41bc5a28d07a4474638de67e1ccb26bfd3",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第二十四条",
+          "sha256": "6a1f1beec4adb6559101310e5db1ca2bdab83c662c8e498217b64b068e96e63f",
+          "status": "matched_visible_official_text"
+        },
+        {
+          "locator": "第六十五条",
+          "sha256": "0ead34cb610f8cf21ff9f52bc4b38f2a090c334fe54fd58f35647c1715d41f55",
+          "status": "matched_visible_official_text"
+        }
+      ]
+    }
+  ],
+  "period_candidate": {
+    "source": "中华人民共和国著作权法",
+    "old_start": null,
+    "new_start": "2021-06-01",
+    "url": "https://www.ncac.gov.cn/xxfb/ywxx/202011/t20201112_47359.html",
+    "status": "verified promulgation date; bundled correction with old fingerprint and new version, no new attestation"
+  },
+  "historical_contract_candidate": "https://www.gqb.gov.cn/news/2019/0605/46367.shtml",
+  "version_limit": "仅对照列明公布版本中的现有片段；不是独立人工核验、全库完整性或截至当前日期现行有效性的证明。"
+}

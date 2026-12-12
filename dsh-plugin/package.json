@@ -1,0 +1,8 @@
+{
+  "name": "lex-harness-dsh-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./plugin.mjs",
+  "engines": { "dsh": "0.2.3-alpha.4" }
+}

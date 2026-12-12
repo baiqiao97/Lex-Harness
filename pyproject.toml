@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lex-harness"
+version = "0.1.3"
+description = "以 DeepSeek Harness 原生运行时为底座的中国法学专业发行版（研发候选）"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pypdf>=6,<7", "defusedxml>=0.7,<1"]
+
+[project.scripts]
+lex-harness = "lex_harness.distribution:main"
+lex-kernel = "lex_harness.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lex_harness*"]
+
+[tool.setuptools.package-data]
+lex_harness = ["web/*", "resources/*"]

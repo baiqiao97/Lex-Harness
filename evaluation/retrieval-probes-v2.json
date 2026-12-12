@@ -1,0 +1,85 @@
+[
+  {
+    "id": "probe-contract-era",
+    "date": "2020-12-31",
+    "sources": [
+      "中华人民共和国民法典",
+      "中华人民共和国合同法"
+    ],
+    "historical": false,
+    "query": "合同履行 诚信 通知 协助",
+    "question": "2020年底的合同履行问题，查找当时版本的全面履行及诚信附随义务条文。"
+  },
+  {
+    "id": "probe-contract-transition",
+    "date": "2021-01-01",
+    "sources": [
+      "中华人民共和国民法典",
+      "中华人民共和国合同法"
+    ],
+    "historical": true,
+    "query": "合同法 废止 施行 全面履行",
+    "question": "对照旧合同法和民法典在2021年元旦前后的履行义务及废止日期，检索原文，不直接判断个案溯及力。"
+  },
+  {
+    "id": "probe-procedure-cross",
+    "date": "2026-01-01",
+    "sources": [
+      "中华人民共和国民法典",
+      "中华人民共和国民事诉讼法"
+    ],
+    "historical": false,
+    "query": "诉讼时效 起诉 明确被告",
+    "question": "当事人担心时效并且尚不能明确被告。分别检索一般诉讼时效与起诉条件，不混同程序与实体。"
+  },
+  {
+    "id": "probe-copyright",
+    "date": "2026-01-01",
+    "sources": [
+      "中华人民共和国著作权法"
+    ],
+    "historical": false,
+    "query": "合理使用 教学 科研 限制",
+    "question": "教师为课堂教学使用作品，并讨论合理使用的全部限制与例外，不能省略条文后半部分。"
+  },
+  {
+    "id": "probe-dominance",
+    "date": "2026-01-01",
+    "sources": [
+      "中华人民共和国反垄断法"
+    ],
+    "historical": false,
+    "query": "市场支配地位 滥用 正当理由",
+    "question": "某经营者有高市场份额，提出差别待遇有正当理由。查找认定支配地位因素及滥用行为范围。"
+  },
+  {
+    "id": "probe-company",
+    "date": "2024-07-01",
+    "sources": [
+      "法释〔2024〕7号"
+    ],
+    "historical": false,
+    "query": "股东决议 善意相对人 新旧法 施行日期",
+    "question": "公司法施行当日，研究旧股东会决议不成立与善意相对人的效力问题，需要核对解释一般规则和解释施行日。"
+  },
+  {
+    "id": "probe-criminal",
+    "date": "2026-01-01",
+    "sources": [
+      "中华人民共和国刑法"
+    ],
+    "historical": false,
+    "query": "罪刑法定 过失 犯罪 法律规定",
+    "question": "查找罪刑法定原则及过失犯罪责任的法律依据。"
+  },
+  {
+    "id": "probe-copyright-era",
+    "date": "2021-05-31",
+    "sources": [
+      "中华人民共和国著作权法"
+    ],
+    "historical": true,
+    "query": "摄影作品 保护期 过渡规定",
+    "question": "历史对照：摄影作品保护期在修正文本施行前已经届满时，寻找修正文本过渡规定，不能将后法直接认定为当时有效。"
+  }
+]

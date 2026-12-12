@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "real_host": false,
+  "synthetic_model": true,
+  "expected_dsh": "0.2.3-alpha.4",
+  "node_version": "v22.16.0",
+  "runtime_ready": false,
+  "inventories": {},
+  "error": "Pinned native DSH runtime not ready"
+}

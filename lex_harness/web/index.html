@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142522">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Lex Harness · 个人法学工作台</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/pwa.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要内容</a>
+  <aside class="sidebar">
+    <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true">⚖</span><span><strong>Lex Harness</strong><small>个人法学工作台</small></span></a>
+    <nav aria-label="工作台">
+      <a href="#home" data-nav="home"><span aria-hidden="true">▦</span>工作台</a>
+      <a href="#tasks" data-nav="tasks"><span aria-hidden="true">≡</span>任务与核验</a>
+      <a href="#library" data-nav="library"><span aria-hidden="true">▤</span>法律知识库</a>
+      <a href="#research" data-nav="research"><span aria-hidden="true">◇</span>研究项目</a>
+      <a href="#study" data-nav="study"><span aria-hidden="true">◷</span>间隔复习</a>
+      <a href="#settings" data-nav="settings"><span aria-hidden="true">⚙</span>设置</a>
+    </nav>
+    <div class="sidebar-bottom"><i></i><span id="storage-mode">本地资料库</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <span id="breadcrumb">工作台</span>
+      <div><span id="current-date"></span><a class="button compact" href="#compose">＋ 新建任务</a><form id="mobile-logout" action="/mobile/logout" method="post" hidden><button class="secondary compact">退出手机会话</button></form></div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section id="view-home" class="view">
+        <div class="hero">
+          <div class="eyebrow"><span></span> 中国法学 · 个人工作台</div>
+          <h1>法学工作台</h1>
+          <p>检索法律与个人资料，开展推理和研究，逐项核对论点与证据。</p>
+          <div class="actions"><a class="button light" href="#compose">新建法学任务 <span aria-hidden="true">→</span></a><a class="button hero-outline" href="#library">检索知识库</a></div>
+          <div class="emblem" aria-hidden="true"><span></span><span></span><span></span><b>§</b></div>
+        </div>
+        <div class="metrics" aria-label="工作台概况">
+          <a href="#library"><small>知识库来源</small><strong id="count-sources">—</strong><span>查看知识库 ↗</span></a>
+          <a href="#tasks"><small>待核验任务</small><strong id="count-pending">—</strong><span>查看任务 ↗</span></a>
+          <a href="#research"><small>进行中研究</small><strong id="count-projects">—</strong><span>查看项目 ↗</span></a>
+          <a href="#study"><small>待复习卡片</small><strong id="count-cards">—</strong><span>开始复习 ↗</span></a>
+        </div>
+        <div class="home-grid">
+          <div>
+            <div class="section-title"><h2>专项入口</h2></div>
+            <div class="entries">
+              <a href="#compose/reason"><span class="entry-icon">⚖</span><strong>法律推理</strong><small>请求权基础、犯罪构成与规范涵摄</small><i>↗</i></a>
+              <a href="#compose/research"><span class="entry-icon">◇</span><strong>法学研究</strong><small>学说比较、论证重建与证据链</small><i>↗</i></a>
+              <a href="#compose/document"><span class="entry-icon">▤</span><strong>法律文书</strong><small>意见书、起诉状与研究报告</small><i>↗</i></a>
+              <a href="#study"><span class="entry-icon">◷</span><strong>主动回忆</strong><small>知识卡片、错题诊断与间隔计划</small><i>↗</i></a>
+            </div>
+          </div>
+          <div>
+            <div class="section-title"><h2>最近任务</h2><a class="subtle-link" href="#tasks">全部任务 →</a></div>
+            <div id="recent-tasks" class="panel list"></div>
+          </div>
+        </div>
+      </section>
+      <section id="view-compose" class="view" hidden>
+        <div class="heading"><a class="subtle-link" href="#tasks">← 任务与核验</a><h1>新建法学任务</h1></div>
+        <form id="task-form" class="panel form">
+          <div class="field-grid"><label>任务类型<select name="kind" id="task-kind"></select></label><label>法条适用日期<input type="date" name="on_date" required></label></div>
+          <div class="field-grid"><label id="method-field" hidden>推理方法<select name="method" id="task-method"></select></label><label id="template-field" hidden>文书模板<select name="template" id="task-template"></select></label><label>研究项目<select name="project_id" id="task-project"></select></label></div>
+          <label>任务描述<textarea name="question" rows="6" maxlength="12000" placeholder="写明需要回答的问题、已知事实和争点。" required></textarea></label>
+          <label>检索词<input name="query" maxlength="500" placeholder="可填写法名或争点关键词"></label>
+          <div class="field-grid"><label>执行方式<select name="backend" id="task-backend"><option value="offline">本地检索与人工起草</option><option value="model">模型协助起草</option></select></label><label>检索方式<select name="retrieval" id="task-retrieval"><option value="fulltext">全文检索</option><option value="hybrid">全文与本机语义混合检索</option></select></label></div><label class="check"><input type="checkbox" name="historical">检索历史及待生效版本</label>
+          <label id="reasoning-mode-field" hidden>推理内核<select name="reasoning_mode"><option value="linear">线性（对照）</option><option value="search">多路径搜索（实验）</option><option value="graph">争点组合搜索（实验）</option></select></label>
+          <label id="remote-confirmation" class="check" hidden><input type="checkbox" name="share_remote">允许向所配置的远程模型传送本任务描述、关联研究问题和找到的资料片段</label>
+          <button>创建并运行</button>
+        </form>
+      </section>
+      <section id="view-tasks" class="view" hidden>
+        <div class="heading split"><div><h1>任务与核验</h1><p>查看运行记录、草稿和逐项核验结果。</p></div><a class="button" href="#compose">＋ 新建任务</a></div>
+        <div id="task-list" class="panel list"></div>
+      </section>
+      <section id="view-task" class="view" hidden>
+        <div class="heading"><a class="subtle-link" href="#tasks">← 任务与核验</a><div class="split"><h1 id="task-detail-title">任务详情</h1><div id="task-actions" class="actions"></div></div></div>
+        <div id="task-detail"></div>
+      </section>
+      <section id="view-library" class="view" hidden>
+        <div class="heading split"><div><h1>法律知识库</h1><p>检索条文、案例及个人资料，按日期查看法律版本。</p></div><button type="button" class="secondary" id="starter-button">载入公开资料示例</button></div>
+        <form id="search-form" class="panel form">
+          <label>检索词<div class="input-action"><input name="query" maxlength="500" placeholder="例如：诚信原则、民法典第七条" required><button>检索</button></div></label>
+          <div class="field-grid thirds"><label>来源类型<select name="category" id="search-category"></select></label><label>适用日期<input type="date" name="date"></label><label>检索方式<select name="mode"><option value="fulltext">全文检索</option><option value="semantic">本机语义检索</option></select></label></div>
+          <label class="check"><input type="checkbox" name="historical">包含历史及待生效版本</label>
+        </form>
+        <div id="search-results"></div>
+        <div class="detail-grid library-grid">
+          <div><div class="section-title"><h2>来源清单</h2></div><div id="source-list" class="panel list"></div></div>
+          <div><div class="section-title"><h2>导入资料</h2></div>
+            <form id="source-form" class="panel form">
+              <label>文件<input name="file" type="file" accept=".pdf,.docx,.md,.markdown,.txt,.json" required></label>
+              <label>标题<input name="title" maxlength="250" placeholder="JSON 来源包可使用包内标题"></label>
+              <div class="field-grid"><label>类型<select name="category" id="import-category"></select></label><label>案号或来源标识<input name="identifier" maxlength="250"></label></div>
+              <div class="field-grid"><label>版本<input name="version" maxlength="150"></label><label>出版或发布机构<input name="publisher" maxlength="250"></label></div>
+              <div class="field-grid"><label>开始生效日期<input type="date" name="start"></label><label>终止生效日期<input type="date" name="end"></label></div>
+              <label>原始链接<input name="url" type="url"></label><button>导入到本地知识库</button>
+            </form>
+          </div>
+        </div><div id="source-detail"></div>
+      </section>
+      <section id="view-research" class="view" hidden>
+        <div class="heading"><h1>研究项目</h1><p>保留每个课题的资料决策、研究日志和证据索引。</p></div>
+        <div class="detail-grid"><div id="project-list" class="panel list"></div>
+          <form id="project-form" class="panel form"><h2>创建研究项目</h2><label>名称<input name="title" maxlength="160" required></label><label>研究问题<textarea name="question" rows="4" required></textarea></label><button>创建项目</button></form>
+        </div><div id="project-detail"></div>
+      </section>
+      <section id="view-study" class="view" hidden>
+        <div class="heading"><h1>间隔复习</h1><p>先独立作答，提交后再对照参考答案并记录错因。</p></div>
+        <div class="detail-grid">
+          <div><div class="section-title"><h2>练习与诊断</h2><label class="check"><input type="checkbox" id="study-all">显示全部</label></div><div id="card-list" class="panel list"></div><div id="practice"></div><div id="diagnosis"></div></div>
+          <div class="stack">
+            <form id="card-form" class="panel form"><h2>新建知识卡片</h2><label>题目<textarea name="question" rows="3" required></textarea></label><label>参考答案<textarea name="answer" rows="3" required></textarea></label><label>层级<select name="level" id="card-level"></select></label><label>来源片段 ID<input name="passage_id"></label><button>保存卡片</button></form>
+            <form id="card-import" class="panel form"><h2>导入题库</h2><label>JSON 卡片文件<input name="file" type="file" accept=".json" required></label><button class="secondary">批量导入</button></form>
+          </div>
+        </div>
+      </section>
+      <section id="view-settings" class="view" hidden>
+        <div class="heading"><h1>设置</h1><p>设置 API、学习计划和文书模板，支持迁移配置。</p></div>
+        <div class="detail-grid settings-grid">
+          <form id="model-form" class="panel form"><h2>模型与 API</h2>
+            <div class="actions"><button type="button" class="secondary" id="deepseek-preset">使用 DeepSeek 官方 API</button><a class="subtle-link" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">登录 DeepSeek 官方平台并获取 API Key ↗</a></div>
+            <label>连接方式<select name="transport"><option value="http">兼容 API</option><option value="dsh_account">DeepSeek 账号 · 官方 DSH 宿主</option></select></label>
+            <p id="dsh-account-hint" hidden>先在运行 Lex Harness 的主机上打开官方 DSH 网页并登录 DeepSeek，再填写账号可用的模型 ID。</p>
+            <label>API 根地址<input name="endpoint" type="url" placeholder="http://127.0.0.1:11434/v1"></label><label>对话模型名称<input name="name"></label><label class="check"><input type="checkbox" name="json_schema">对话 API 支持 JSON Schema 模式</label><label>本机嵌入 API 地址<input name="embedding_endpoint" type="url" placeholder="可选，默认使用同一个本机地址"></label><label>本机嵌入模型名称<input name="embedding"></label><label>模型超时（秒）<input name="timeout_seconds" type="number" min="15" max="600" required></label><label>密钥环境变量名<input name="key_env" placeholder="LEX_API_KEY"></label><button>保存模型设置</button><button type="button" class="secondary" id="index-button">建立或更新语义索引</button></form>
+          <form id="config-form" class="panel form"><h2>学习计划与模板</h2><label>配置 JSON<textarea rows="14" name="config" spellcheck="false" required></textarea></label><div class="actions"><button>保存配置</button><button type="button" class="secondary" id="download-settings">下载当前配置</button></div></form>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

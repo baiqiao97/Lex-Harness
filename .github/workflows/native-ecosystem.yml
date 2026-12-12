@@ -1,0 +1,39 @@
+name: DSH native ecosystem acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lex_harness/**'
+      - 'dsh-runtime/**'
+      - 'dsh-plugin/**'
+      - 'scripts/dsh_*.py'
+      - 'tests/dsh_*.mjs'
+      - '.github/workflows/native-ecosystem.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - run: python -m pip install . pypdf==6.21.4 defusedxml==0.7.1
+      - run: python -m unittest discover -s tests
+      - run: python -m lex_harness.distribution install-runtime
+      - run: python -m lex_harness.distribution doctor
+      - run: python scripts/dsh_ecosystem_smoke.py --report native-ecosystem.json
+      - run: python scripts/dsh_smoke.py dsh-runtime
+      - run: python scripts/dsh_web_smoke.py dsh-runtime
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-ecosystem-evidence
+          path: native-ecosystem.json
+          if-no-files-found: ignore
