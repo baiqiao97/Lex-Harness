@@ -1,6 +1,6 @@
 // Deterministic transport for native-host compatibility, not a capability benchmark.
 import { pathToFileURL } from 'node:url';
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, appendFileSync } from 'node:fs';
 const { LlmAdapter } = await import(pathToFileURL(process.env.LEX_TEST_DSH_LLM).href);
 export const name = 'lex-ecosystem-transport';
 export const inject = ['llm'];
@@ -20,6 +20,9 @@ class Transport extends LlmAdapter {
     const results = options.messages.filter(m=>m.role==='tool');
     const tools = (options.tools || []).map(t=>t.name).sort();
     const legal = process.env.LEX_ECOSYSTEM_MODE === 'legal';
+    const markerPresent = JSON.stringify(options.messages).includes('Lex legal reasoning protocol v1');
+    if (!results.length && markerPresent !== legal) throw new Error('Incorrect native policy prompt visibility');
+    if (process.env.LEX_ECOSYSTEM_BUDGET_PROBE === '1') appendFileSync(process.env.LEX_ECOSYSTEM_CALLS, 'call\n');
     const names = ['lex_search','lex_check_citation','lex_start_task','lex_submit_draft','lex_resume_task'];
     if (!results.length) {
       if (!tools.includes('read') || !tools.includes('ecosystem_probe')) throw new Error('Missing native/extension tool');
@@ -29,6 +32,7 @@ class Transport extends LlmAdapter {
     }
     const result = i=>results[i].content.filter(p=>p.type==='text').map(p=>p.text).join('\n');
     if (!result(0).includes('LEX_NATIVE_FILE_FIXTURE')) throw new Error('Native read did not return fixture');
+    if (process.env.LEX_ECOSYSTEM_BUDGET_PROBE === '1') {yield* this.call('budget-read-'+results.length,'read',{file_path:'native-fixture.txt'}); return;}
     if (results.length===1) {yield* this.call('extension-probe','ecosystem_probe',{value:'native-coexistence'}); return;}
     if (!result(1).includes('LEX_EXTENSION_FIXTURE:native-coexistence')) throw new Error('Extension result missing');
     if (legal && results.length===2) {yield* this.call('legal-search','lex_search',{query:'诚信原则',date:'2026-12-09'}); return;}

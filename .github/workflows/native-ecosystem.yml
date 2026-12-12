@@ -26,6 +26,7 @@ jobs:
           node-version: '24.22.3'
       - run: python -m pip install . pypdf==6.21.4 defusedxml==0.7.1
       - run: python -m unittest discover -s tests
+      - run: node --test tests/dsh_runtime_policy.test.mjs
       - run: python -m lex_harness.distribution install-runtime
       - run: python -m lex_harness.distribution doctor
       - run: python scripts/dsh_ecosystem_smoke.py --report native-ecosystem.json

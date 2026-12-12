@@ -18,6 +18,7 @@ class NativeDistributionTests(unittest.TestCase):
         (self.root/'dsh-runtime/package-lock.json').write_text(json.dumps({'packages':{'node_modules/@deepseek-ai/dsh':{'version':launcher.PIN}}}))
         (self.root/'dsh-plugin').mkdir()
         (self.root/'dsh-plugin/plugin.mjs').write_text('// fixture')
+        (self.root/'dsh-plugin/runtime-policy.mjs').write_text('// policy fixture')
         (self.root/'skills/law').mkdir(parents=True)
         (self.root/'skills/law/SKILL.md').write_text('fixture')
         self.patch_path = self.root/'patch.json'
@@ -47,20 +48,34 @@ class NativeDistributionTests(unittest.TestCase):
     def test_default_native_profile_and_additive_patch(self):
         command,cwd,env=launcher.prepare(self.root,self.options(native_args=['--patch','my-plugin.json','--no-open']),self.patch_path,{'LEX_DSH_LEGAL_ONLY':'1','LEX_DSH_TASK_SCOPE':'other','DSH_HOME':'old'})
         self.assertEqual(command[2:],[ 'web','--patch',str(self.patch_path),'--patch','my-plugin.json','--no-open'])
-        self.assertEqual(json.loads(self.patch_path.read_text()),[{'insert':[{'id':'lex-harness','name':str(self.root/'dsh-plugin/plugin.mjs')}]}])
+        self.assertEqual(json.loads(self.patch_path.read_text()),[{'insert':[{'id':'lex-harness','name':str(self.root/'dsh-plugin/plugin.mjs')}, {'id':'lex-runtime-policy','name':str(self.root/'dsh-plugin/runtime-policy.mjs')}]}])
         self.assertNotIn('LEX_DSH_LEGAL_ONLY',env)
         self.assertNotEqual(env['LEX_DSH_TASK_SCOPE'],'other')
         self.assertEqual(env['DSH_HOME'],str(self.root/'data/dsh'))
         self.assertNotIn('LEX_DSH_SOURCE_IDS',env)
+        self.assertEqual(env['LEX_NATIVE_MAX_STEPS'],'24')
         self.assertTrue((cwd/'.agents/skills/law/SKILL.md').exists())
 
     def test_general_mode_preserves_native_args_and_has_no_lex_patch(self):
-        command,cwd,env=launcher.prepare(self.root,self.options('--mode','general','--profile','headless',native_args=['--patch','third.json','run task']),self.patch_path,{'LEX_DSH_LEGAL_ONLY':'1','LEX_DSH_TASK_SCOPE':'x'})
+        command,cwd,env=launcher.prepare(self.root,self.options('--mode','general','--profile','headless',native_args=['--patch','third.json','run task']),self.patch_path,{'LEX_DSH_LEGAL_ONLY':'1','LEX_DSH_TASK_SCOPE':'x','LEX_NATIVE_MAX_STEPS':'1'})
         self.assertEqual(command[2:],['headless','--patch','third.json','run task'])
         self.assertFalse(self.patch_path.exists())
         self.assertFalse((cwd/'.agents').exists())
         self.assertNotIn('LEX_DSH_TASK_SCOPE',env)
         self.assertNotIn('LEX_DSH_LEGAL_ONLY',env)
+        self.assertNotIn('LEX_NATIVE_MAX_STEPS',env)
+
+    def test_explicit_policy_budget(self):
+        for limit in ('0','1','64'):
+            _,_,env=launcher.prepare(self.root,self.options('--max-steps',limit),self.patch_path,{})
+            self.assertEqual(env['LEX_NATIVE_MAX_STEPS'],limit)
+        with self.assertRaises(ValueError):
+            launcher.prepare(self.root,self.options('--mode','general','--max-steps','3'),self.patch_path,{})
+
+    def test_missing_policy_fails(self):
+        (self.root/'dsh-plugin/runtime-policy.mjs').unlink()
+        with self.assertRaisesRegex(ValueError,'执行策略'):
+            launcher.prepare(self.root,self.options(),self.patch_path,{})
 
     def test_workspace_isolation_and_explicit_sources(self):
         a=self.root/'a';b=self.root/'b';a.mkdir();b.mkdir()

@@ -47,7 +47,7 @@ def isolated_env(temp):
     return env
 
 
-def run_mode(mode, root, node, info):
+def run_mode(mode, root, node, info, *, budget_probe=False):
     with tempfile.TemporaryDirectory(prefix='lex-ecosystem-') as directory:
         temp = Path(directory)
         env = isolated_env(temp)
@@ -73,11 +73,29 @@ def run_mode(mode, root, node, info):
                 [('第七条','民事主体从事民事活动，应当遵循诚信原则，秉持诚实，恪守承诺。')])
             app.knowledge.attest(source, 'Synthetic compatibility fixture only')
             env['LEX_DSH_SOURCE_IDS'] = source
+        calls = temp/'calls.txt'
+        if budget_probe:
+            if mode != 'legal':
+                raise ValueError('Budget probe requires legal mode')
+            env.update(LEX_ECOSYSTEM_BUDGET_PROBE='1', LEX_ECOSYSTEM_CALLS=str(calls))
         args = ['--patch',str(patch),'--json','Run deterministic native ecosystem test']
         command = [node, info['binary'], 'headless', *args] if mode == 'baseline' else [
             sys.executable,'-m','lex_harness.distribution','--node',node,'--mode',mode,'--profile','headless',
-            '--workspace',str(workspace),'--data',str(data),'--dsh-home',str(dsh),'--',*args]
+            '--workspace',str(workspace),'--data',str(data),'--dsh-home',str(dsh),
+            *(['--max-steps','2'] if budget_probe else []),'--',*args]
         run = subprocess.run(command,cwd=workspace,env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=100)
+        if budget_probe:
+            count = calls.read_text(encoding='utf-8').splitlines() if calls.is_file() else []
+            # Some headless clients omit the cancel reason from stdout. Inspect only this
+            # synthetic run's own native session files for the persisted cancellation.
+            reason = 'LEX_NATIVE_STEP_BUDGET_EXHAUSTED'
+            seen = reason in (run.stdout + run.stderr)
+            for file in dsh.rglob('*'):
+                if not seen and file.is_file() and file.suffix in {'.json','.jsonl','.log'} and file.stat().st_size < 2_000_000:
+                    seen = reason in file.read_text(encoding='utf-8',errors='replace')
+            if count != ['call','call'] or not seen or 'LEX_NATIVE_ECOSYSTEM_OK' in run.stdout:
+                raise RuntimeError('Native step limit did not produce exactly two requests and a recorded hook stop')
+            return {'model_calls':len(count),'stop_reason':reason}
         if run.returncode or 'LEX_NATIVE_ECOSYSTEM_OK' not in run.stdout or not inventory.is_file():
             raise RuntimeError(f'{mode} native smoke failed (exit {run.returncode}); inspect locally with fixture-only credentials')
         return json.loads(inventory.read_text(encoding='utf-8'))
@@ -97,12 +115,13 @@ def main():
         for mode in MODES:
             report['inventories'][mode] = run_mode(mode, ROOT, opts.node, info)
         report['inventories'] = check_inventory(report['inventories'])
+        report['native_policy'] = run_mode('legal', ROOT, opts.node, info, budget_probe=True)
         report.update(status='passed', real_host=True)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         report['error'] = str(error)
     opts.report.parent.mkdir(parents=True, exist_ok=True)
     opts.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(report['status'], report.get('error','native tools and external plugin coexist'))
+    print(report['status'], report.get('error','native tools, external plugin and legal execution policy passed'))
     return 0 if report['status']=='passed' else 2
 
 

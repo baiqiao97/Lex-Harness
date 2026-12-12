@@ -1,3 +1,9 @@
+## 当前接续：DSH-first 5C.1
+
+5B 基线 GitHub Actions run 48971202750 已通过固定宿主、310项回归、三组工具清单及 Web 验证。5C.1 原生上下文与步骤准入已实现，312/312 Python、5/5 Node 本地契约测试通过；本版真实宿主 CI 待核验。后续优先深度专业执行链，不能以插件工具数量代替专业 Harness。详见 [5C.1](docs/DSH_FIRST_5C1.md)。历史记录保留如下。
+
+---
+
 ## DSH-first 5A
 新增9项启动器契约测试，完整304/304通过。测试使用模拟的宿主调用，不是 DSH 真实宿主测试。doctor 实际返回不就绪，未安装 DSH。10/10旧程序对抗回归通过；wheel实际构建，Linux bootstrap离线安装及入口切换、缺宿主明确退出、显式辅助工作台冒烟通过。详细日志 docs/evidence/dsh-first-5a/。
 

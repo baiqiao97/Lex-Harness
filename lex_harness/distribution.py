@@ -89,6 +89,7 @@ def prepare(root, opts, patch_path, environ):
     # Do not inherit hidden scope/restriction from a different process.
     env.pop('LEX_DSH_LEGAL_ONLY', None)
     env.pop('LEX_DSH_TASK_SCOPE', None)
+    env.pop('LEX_NATIVE_MAX_STEPS', None)
     native_args = list(opts.native_args)
     if native_args[:1] == ['--']:
         native_args.pop(0)
@@ -97,24 +98,26 @@ def prepare(root, opts, patch_path, environ):
         if opts.profile == 'sdk-minimal':
             raise ValueError('sdk-minimal 不保证包含完整工具服务；法学模式请使用 sdk 等完整 profile。')
         plugin = root/'dsh-plugin/plugin.mjs'
-        if not plugin.is_file():
-            raise ValueError('缺少法学原生插件。')
+        policy = root/'dsh-plugin/runtime-policy.mjs'
+        if not plugin.is_file() or not policy.is_file():
+            raise ValueError('缺少法学原生工具桥接或执行策略。')
+        env['LEX_NATIVE_MAX_STEPS'] = str(24 if opts.max_steps is None else opts.max_steps)
         if not opts.workspace or opts.seed_skills:
             seed_skills(root, workspace)
         scope = hashlib.sha256((str(data)+'\0'+str(workspace)).encode()).hexdigest()
         env['LEX_DSH_TASK_SCOPE'] = 'lex-'+scope
         if opts.legal_only:
             env['LEX_DSH_LEGAL_ONLY'] = '1'
-        patch_path.write_text(json.dumps([{'insert':[{'id':'lex-harness','name':str(plugin)}]}], ensure_ascii=False), encoding='utf-8')
+        patch_path.write_text(json.dumps([{'insert':[{'id':'lex-harness','name':str(plugin)}, {'id':'lex-runtime-policy','name':str(policy)}]}], ensure_ascii=False), encoding='utf-8')
         command += ['--patch', str(patch_path)]
-    elif opts.legal_only or opts.seed_skills:
+    elif opts.legal_only or opts.seed_skills or opts.max_steps is not None:
         raise ValueError('通用模式不接受法学专用限制或技能安装。')
     return command + native_args, workspace, env
 
 
 def parser():
     p = argparse.ArgumentParser(description='Lex Harness · DSH 原生发行入口。默认运行法学模式 web；-- 后透传原生命令参数。')
-    p.add_argument('--version', action='version', version='Lex Harness 0.1.3 / DSH-first 5A')
+    p.add_argument('--version', action='version', version='Lex Harness 0.1.3 / DSH-first 5C.1')
     p.add_argument('action', nargs='?', choices=('run','doctor','install-runtime'), default='run')
     p.add_argument('--mode', choices=('legal','general'), default='legal')
     p.add_argument('--profile', choices=PROFILES, default='web')
@@ -123,6 +126,7 @@ def parser():
     p.add_argument('--dsh-home')
     p.add_argument('--node', default=os.environ.get('LEX_NODE') or shutil.which('node'))
     p.add_argument('--seed-skills', action='store_true')
+    p.add_argument('--max-steps', type=int, choices=range(65), metavar='0..64', help='法学模式每个原生代理每轮最大步骤数，默认24；0关闭限制（非Token预算）。')
     p.add_argument('--legal-only', action='store_true', help='可选严格工具白名单；默认保留原生工具及第三方工具。')
     return p
 

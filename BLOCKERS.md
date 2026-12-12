@@ -1,3 +1,9 @@
+## 当前接续：DSH-first 5C.1
+
+5B 基线 GitHub Actions run 48971202750 已通过固定宿主、310项回归、三组工具清单及 Web 验证。5C.1 原生上下文与步骤准入已实现，312/312 Python、5/5 Node 本地契约测试通过；本版真实宿主 CI 待核验。后续优先深度专业执行链，不能以插件工具数量代替专业 Harness。详见 [5C.1](docs/DSH_FIRST_5C1.md)。历史记录保留如下。
+
+---
+
 ## DSH-first 当前阻断
 Node v22.16.0 不满足固定宿主要求，npm registry DNS 无法解析，固定 DSH 未安装。5A 启动器契约测试通过，不等于实际宿主已运行。5B 插件、Skills、MCP、Goal、原生工具等必须真宿主复验；5C 高级法学机制尚未接入完整 Agent Loop；5D 原生平台未完成。
 
