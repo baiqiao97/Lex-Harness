@@ -20,6 +20,10 @@ class Transport extends LlmAdapter {
     const results = options.messages.filter(m=>m.role==='tool');
     const tools = (options.tools || []).map(t=>t.name).sort();
     const legal = process.env.LEX_ECOSYSTEM_MODE === 'legal';
+    const snapshots = options.messages.filter(m=>m.role==='user').flatMap(m=>m.content.filter(p=>p.type==='text').map(p=>p.text)).filter(t=>t.includes('Lex current-turn verification state v1'));
+    const latest = snapshots.at(-1) || '';
+    if (!legal && snapshots.length) throw new Error('Dynamic Lex context leaked into native/general mode');
+    if (legal && (!latest || !latest.includes('completed_steps='+results.length+';'))) throw new Error('Native dynamic context step coordinate incorrect: '+results.length);
     const markerPresent = JSON.stringify(options.messages).includes('Lex legal reasoning protocol v1');
     if (!results.length && markerPresent !== legal) throw new Error('Incorrect native policy prompt visibility');
     if (process.env.LEX_ECOSYSTEM_BUDGET_PROBE === '1') appendFileSync(process.env.LEX_ECOSYSTEM_CALLS, 'call\n');
@@ -39,8 +43,18 @@ class Transport extends LlmAdapter {
     if (legal) {
       const found=JSON.parse(result(2));
       if (found.scope!=='explicit_source_ids' || found.items[0]?.locator!=='第七条') throw new Error('Legal retrieval result missing');
+      if (!latest.includes('latest_search_hits=1; non_effective_or_unknown=0')) throw new Error('Retrieval state not projected into native context');
+      if (results.length===3) {yield* this.call('legal-task','lex_start_task',{question:'诚信原则',kind:'reason',date:'2026-12-09'});return;}
+      const task=JSON.parse(result(3));
+      if (task.state!=='unverified'||task.evidence.length!==1||!latest.includes('task_state=unverified; evidence_count=1;')) throw new Error('Task state not projected into native context');
+      if (results.length===4) {
+        if (!latest.includes('open_questions') || !latest.includes('empty_draft')) throw new Error('Initial audit gaps not projected');
+        yield* this.call('legal-draft','lex_submit_draft',{task_id:task.task_id,draft:{claims:[],counterarguments:[],assumptions:[],open_questions:[]}});return;
+      }
+      const revised=JSON.parse(result(4));
+      if (revised.issues.some(i=>i.code==='open_questions')||latest.includes('open_questions')||!latest.includes('empty_draft')) throw new Error('Latest audit did not replace previous gaps');
     }
-    if (results.length!==(legal?3:2)) throw new Error('Unexpected tool sequence');
+    if (results.length!==(legal?5:2)) throw new Error('Unexpected tool sequence');
     yield {type:'block-start',index:0,blockType:'text'};
     yield {type:'text-delta',index:0,text:marker};
     yield {type:'block-end',index:0,block:{type:'text',text:marker}};

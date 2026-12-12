@@ -117,7 +117,7 @@ def prepare(root, opts, patch_path, environ):
 
 def parser():
     p = argparse.ArgumentParser(description='Lex Harness · DSH 原生发行入口。默认运行法学模式 web；-- 后透传原生命令参数。')
-    p.add_argument('--version', action='version', version='Lex Harness 0.1.3 / DSH-first 5C.1')
+    p.add_argument('--version', action='version', version='Lex Harness 0.1.3 / DSH-first 5C.2')
     p.add_argument('action', nargs='?', choices=('run','doctor','install-runtime'), default='run')
     p.add_argument('--mode', choices=('legal','general'), default='legal')
     p.add_argument('--profile', choices=PROFILES, default='web')

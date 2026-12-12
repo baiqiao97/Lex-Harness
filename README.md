@@ -43,3 +43,7 @@
 
 ### Integration Release（最新接续基线）
 四阶段实证准备工作包已完成。见 [工程整合、复跑及下一步](docs/INTEGRATION_RELEASE.md)；真实模型实验及原生软件验收尚未完成。便携包请使用 Python 3.11+ 的安装脚本，安装完成后从解压目录使用其虚拟环境运行 `python -m evaluation.experiment_v3 --help`。
+
+
+## DSH-first 5C.2 — 原生动态上下文
+基于 5C.1（真实固定宿主 CI 48977473175 通过），在原生会话事件上建立当前轮检索、审查与剩余步骤投影，通过 systemPrompt.context 随请求更新。保留工具生态；不增加模型调用或法律工具，不跨轮自动恢复，不自动判定法律实质正确。312/312 Python、11/11 Node 本地通过，真实新宿主 CI 待验。后续接入确定性规划、独立验证和修正，不另建 Agent。见 docs/DSH_FIRST_5C2.md。

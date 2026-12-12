@@ -5,13 +5,13 @@ import { apply, parseStepLimit, POLICY_MARKER, STOP_REASON } from '../dsh-plugin
 function setup(limit) {
   const prior = process.env.LEX_NATIVE_MAX_STEPS;
   process.env.LEX_NATIVE_MAX_STEPS = String(limit);
-  const sections = [], handlers = {};
-  try { apply({systemPrompt:{section:s=>sections.push(s)}, on:(key, fn)=>{handlers[key]=fn;}}); }
+  const sections = [], contexts = [], handlers = {};
+  try { apply({systemPrompt:{section:s=>sections.push(s),context:c=>contexts.push(c)}, on:(key, fn)=>{handlers[key]=fn;}}); }
   finally { if(prior===undefined) delete process.env.LEX_NATIVE_MAX_STEPS; else process.env.LEX_NATIVE_MAX_STEPS=prior; }
   const signal = new AbortController().signal;
   const cancellations=[];
   const agent={cancel:(...args)=>cancellations.push(args)};
-  return {sections, hook:handlers['agent/pre-step'], signal, agent, cancellations};
+  return {sections, contexts, handlers, hook:handlers['agent/pre-step'], signal, agent, cancellations};
 }
 
 test('strict limits, no accidental unbounded policy',()=>{

@@ -115,13 +115,14 @@ def main():
         for mode in MODES:
             report['inventories'][mode] = run_mode(mode, ROOT, opts.node, info)
         report['inventories'] = check_inventory(report['inventories'])
+        report['native_context'] = {'status':'passed','synthetic_model':True,'assertions':['legal mode only','native step coordinates','actual retrieval result','actual task audit','latest audit supersedes previous snapshot']}
         report['native_policy'] = run_mode('legal', ROOT, opts.node, info, budget_probe=True)
         report.update(status='passed', real_host=True)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         report['error'] = str(error)
     opts.report.parent.mkdir(parents=True, exist_ok=True)
     opts.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(report['status'], report.get('error','native tools, external plugin and legal execution policy passed'))
+    print(report['status'], report.get('error','native tools, external plugin, legal execution policy and dynamic context passed'))
     return 0 if report['status']=='passed' else 2
 
 
