@@ -137,19 +137,25 @@ def build_execution_plan(task):
             edges.append([previous, node_id])
         previous = node_id
 
-    issue_nodes = []
     for action in sorted(counts):
         if counts[action] <= 0:
             continue
-        issue_nodes.append(action)
         nodes.append({"id": action, "action": action,
                       "state": "auto_action" if action in auto_actions else "manual_action",
                       "issue_count": counts[action]})
         edges.append(["audit", action])
+    existing_node_ids = {node["id"] for node in nodes}
+    for action in manual_actions:
+        if action not in existing_node_ids:
+            nodes.append({"id": action, "action": action, "state": "manual_action",
+                          "issue_count": unknown if action == "human_review_unknown_issue" else 0})
+            edges.append(["audit", action])
+            existing_node_ids.add(action)
 
     if auto_actions:
-        nodes.append({"id": "revise", "action": "revise_draft", "state": "ready", "issue_count": 0})
-        for action in auto_actions:
+        nodes.append({"id": "revise", "action": "revise_draft",
+                      "state": "blocked" if manual_actions else "ready", "issue_count": 0})
+        for action in auto_actions + manual_actions:
             edges.append([action, "revise"])
         nodes.append({"id": "reaudit", "action": "rerun_program_audit", "state": "pending", "issue_count": 0})
         edges.append(["revise", "reaudit"])
@@ -159,6 +165,8 @@ def build_execution_plan(task):
     nodes.append({"id": "human_review", "action": "human_review",
                   "state": "done" if state == "complete" else "required", "issue_count": 0})
     edges.append([review_parent, "human_review"])
+    for action in manual_actions:
+        edges.append([action, "human_review"])
 
     if state == "complete":
         status = "complete"
@@ -175,12 +183,12 @@ def build_execution_plan(task):
     elif stage < 3:
         status = "in_progress"
         next_actions = ["compose_or_audit"]
+    elif manual_actions:
+        status = "needs_human_review"
+        next_actions = manual_actions + auto_actions + ["human_review"]
     elif auto_actions:
         status = "needs_revision"
         next_actions = auto_actions + ["revise_draft", "rerun_program_audit"]
-    elif manual_actions:
-        status = "needs_human_review"
-        next_actions = manual_actions + ["human_review"]
     else:
         status = "awaiting_human_review"
         next_actions = ["human_review"]

@@ -19,8 +19,8 @@ function planFor(issues,state='unverified'){
   const nodes=[['scope','confirm_authorized_scope','done'],['retrieval','retrieve_sources','done'],['reasoning','decompose_and_reason','done'],['draft','compose_draft','done'],['audit','run_program_audit','done']].map(([id,a,s])=>({id,action:a,state:s,issue_count:0}));
   const edges=[['scope','retrieval'],['retrieval','reasoning'],['reasoning','draft'],['draft','audit']];
   for(const a of [...auto,...manual]){nodes.push({id:a,action:a,state:auto.includes(a)?'auto_action':'manual_action',issue_count:codes.filter(c=>action[c]===a).length});edges.push(['audit',a]);}
-  if(auto.length){nodes.push({id:'revise',action:'revise_draft',state:'ready',issue_count:0},{id:'reaudit',action:'rerun_program_audit',state:'pending',issue_count:0});for(const a of auto)edges.push([a,'revise']);edges.push(['revise','reaudit']);}
-  nodes.push({id:'human_review',action:'human_review',state:state==='complete'?'done':'required',issue_count:0});edges.push([auto.length?'reaudit':'audit','human_review']);
+  if(auto.length){nodes.push({id:'revise',action:'revise_draft',state:manual.length?'blocked':'ready',issue_count:0},{id:'reaudit',action:'rerun_program_audit',state:'pending',issue_count:0});for(const a of [...auto,...manual])edges.push([a,'revise']);edges.push(['revise','reaudit']);}
+  nodes.push({id:'human_review',action:'human_review',state:state==='complete'?'done':'required',issue_count:0});edges.push([auto.length?'reaudit':'audit','human_review']);for(const a of manual)edges.push([a,'human_review']);
   return {version:1,status,stage:3,nodes,edges,next_actions:state==='complete'?[]:auto.length?[...auto,'revise_draft','rerun_program_audit']:manual.length?[...manual,'human_review']:['human_review'],auto_actions:auto,manual_actions:manual,issue_count:issues.length,issue_truncated:false,unknown_issue_count:unknown,evidence_count:1,section_count:1,proof_nodes:[],proof_edges:[],proof_unbound:0,human_review_required:state!=='complete'};
 }
 const task=(id,state='unverified',issues=[{code:'empty_draft'}])=>({task_id:id,state,sections:{analysis:'分析'},evidence:[{text:'PRIVATE_EVIDENCE'}],issues,plan:planFor(issues,state)});

@@ -1,6 +1,6 @@
 ## 当前接续：DSH-first 5C.4 — 必须先修宿主回归
 
-当前正式开发基线为 GitHub `main` 的 5C.3 + 5C.4 工作包。5C.3 真实宿主 CI run `49080303061` 因 baseline 合成模型请求数实际为 4、断言写成 3 而失败；不要把它算作宿主通过。5C.4 已增加逐请求结构诊断、Python 确定性任务 DAG、formal proof 依赖投影、原生动态上下文和按图约束的单次续作门槛。先跑本提交 CI，检查 baseline/general/legal 三种请求轨迹，修复真实序列断言并完整重跑；不能通过放宽为“至少 N 次”掩盖异常。随后继续 Goal 跨轮恢复、真实模型受控实验。产品仍必须是完整 DSH 原生专业 Harness，不是插件集合。见 [docs/DSH_FIRST_5C4.md](docs/DSH_FIRST_5C4.md)。
+当前正式开发基线为 GitHub `main` 的 5C.3 + 5C.4 工作包。5C.3 run `49080303061` 与 5C.4 run `49085659404` 均因请求数断言失败。逐请求 trace 证明 baseline 总数 4 包含 1 次 DSH `dsh-session-title-llm` 请求和 3 次 Agent 请求；不是多出 Agent step。5C.4 已增加正确响应标题请求、分开统计 title/Agent 请求，并实现 Python 确定性任务 DAG、formal proof 依赖投影、原生动态上下文和按图约束的单次续作门槛。先跑本提交 CI，检查 baseline/general/legal 三种请求轨迹及标题调用，再完整验收；不能通过放宽为“至少 N 次”掩盖异常。随后继续 Goal 跨轮恢复、真实模型受控实验。产品仍必须是完整 DSH 原生专业 Harness，不是插件集合。见 [docs/DSH_FIRST_5C4.md](docs/DSH_FIRST_5C4.md)。
 
 ---
 

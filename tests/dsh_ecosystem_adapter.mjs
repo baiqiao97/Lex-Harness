@@ -25,8 +25,12 @@ class Transport extends LlmAdapter {
   async *stream(options) {
     const results = options.messages.filter(m=>m.role==='tool');
     const tools = (options.tools || []).map(t=>t.name).sort();
-    const completed=this.requests || 0; this.requests=completed+1;
-    appendFileSync(process.env.LEX_ECOSYSTEM_CALLS, JSON.stringify({n:this.requests,mode:process.env.LEX_ECOSYSTEM_MODE,toolResults:results.map(m=>m.toolCallId||m.source?.callId||'unknown'),toolResultCount:results.length,messageCount:options.messages.length,messageRoles:options.messages.map(m=>m.role),messageSources:options.messages.map(m=>m.source?.kind||m.role),tools:tools,repairMessages:options.messages.filter(m=>m.source?.kind==='lex-review-continuation').length})+'\n');
+    const totalRequest=(this.requests||0)+1;this.requests=totalRequest;
+    const titleRequest=options.messages.some(m=>m.source?.kind==='dsh-session-title-llm');
+    const completed=titleRequest?(this.agentRequests||0):(this.agentRequests||0);
+    appendFileSync(process.env.LEX_ECOSYSTEM_CALLS, JSON.stringify({n:totalRequest,kind:titleRequest?'session-title':'agent',agentStep:completed,mode:process.env.LEX_ECOSYSTEM_MODE,toolResults:results.map(m=>m.toolCallId||m.source?.callId||'unknown'),toolResultCount:results.length,messageCount:options.messages.length,messageRoles:options.messages.map(m=>m.role),messageSources:options.messages.map(m=>m.source?.kind||m.role),tools:tools,repairMessages:options.messages.filter(m=>m.source?.kind==='lex-review-continuation').length})+'\n');
+    if (titleRequest) { yield* this.answer('Lex native smoke'); return; }
+    this.agentRequests=completed+1;
     const legal = process.env.LEX_ECOSYSTEM_MODE === 'legal';
     const autoRepair = legal && process.env.LEX_ECOSYSTEM_AUTO_REPAIR !== '0';
     const repairs=options.messages.filter(m=>m.role==='user'&&m.source?.kind==='lex-review-continuation');
@@ -56,7 +60,7 @@ class Transport extends LlmAdapter {
       if (!latest.includes('latest_search_hits=1; non_effective_or_unknown=0')) throw new Error('Retrieval state not projected into native context');
       if (results.length===3) {yield* this.call('legal-task','lex_start_task',{question:'诚信原则',kind:'reason',date:'2026-12-09'});return;}
       const task=JSON.parse(result(3));
-      if (task.state!=='unverified'||task.evidence.length!==1||!latest.includes('task_state=unverified; evidence_count=1;')||!latest.includes('execution_plan=needs_human_review')) throw new Error('Task state or issue graph not projected into native context');
+      if (task.state!=='unverified'||task.evidence.length!==1||!latest.includes('task_state=unverified; evidence_count=1;')||!latest.includes('execution_plan=needs_human_review')||!latest.includes('execution_edges=scope>retrieval')) throw new Error('Task state or issue graph not projected into native context');
       if (results.length===4) {
         if (!latest.includes('open_questions') || !latest.includes('empty_draft')) throw new Error('Initial audit gaps not projected');
         yield* this.call('legal-draft','lex_submit_draft',{task_id:task.task_id,draft:{claims:[],counterarguments:[],assumptions:[],open_questions:[]}});return;

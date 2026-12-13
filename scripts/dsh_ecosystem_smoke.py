@@ -88,7 +88,9 @@ def run_mode(mode, root, node, info, *, budget_probe=False, auto_repair=True):
             *(['--max-steps','2'] if budget_probe else []), *([] if auto_repair else ['--no-auto-repair']),'--',*args]
         run = subprocess.run(command,cwd=workspace,env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=100)
         if budget_probe:
-            count = [json.loads(line) for line in calls.read_text(encoding='utf-8').splitlines()] if calls.is_file() else []
+            trace = [json.loads(line) for line in calls.read_text(encoding='utf-8').splitlines()] if calls.is_file() else []
+            title = [item for item in trace if 'dsh-session-title-llm' in item.get('messageSources', [])]
+            agent = [item for item in trace if 'dsh-session-title-llm' not in item.get('messageSources', [])]
             # Some headless clients omit the cancel reason from stdout. Inspect only this
             # synthetic run's own native session files for the persisted cancellation.
             reason = 'LEX_NATIVE_STEP_BUDGET_EXHAUSTED'
@@ -96,18 +98,21 @@ def run_mode(mode, root, node, info, *, budget_probe=False, auto_repair=True):
             for file in dsh.rglob('*'):
                 if not seen and file.is_file() and file.suffix in {'.json','.jsonl','.log'} and file.stat().st_size < 2_000_000:
                     seen = reason in file.read_text(encoding='utf-8',errors='replace')
-            if len(count) != 2 or not seen or 'LEX_NATIVE_ECOSYSTEM_OK' in run.stdout:
-                raise RuntimeError('Native step limit did not produce exactly two requests and a recorded hook stop')
-            return {'model_calls':len(count),'stop_reason':reason}
+            if len(agent) != 2 or len(title) != 1 or not seen or 'LEX_NATIVE_ECOSYSTEM_OK' in run.stdout:
+                raise RuntimeError(f'Native step limit expected 2 agent requests + 1 session-title request and recorded hook stop; trace={trace!r}')
+            return {'agent_model_calls':len(agent),'session_title_requests':len(title),'total_model_requests':len(trace),'stop_reason':reason}
         if run.returncode or 'LEX_NATIVE_ECOSYSTEM_OK' not in run.stdout or not inventory.is_file():
             raise RuntimeError(f'{mode} native smoke failed (exit {run.returncode}); inspect locally with fixture-only credentials')
         trace = [json.loads(line) for line in calls.read_text(encoding='utf-8').splitlines()] if calls.is_file() else []
-        expected = (8 if auto_repair else 6) if mode == 'legal' else 3
-        if len(trace) != expected:
-            raise RuntimeError(f'{mode} unexpected model request count: {len(trace)} != {expected}; trace={trace!r}')
+        title = [item for item in trace if 'dsh-session-title-llm' in item.get('messageSources', [])]
+        agent = [item for item in trace if 'dsh-session-title-llm' not in item.get('messageSources', [])]
+        expected_agent = (8 if auto_repair else 6) if mode == 'legal' else 3
+        if len(agent) != expected_agent or len(title) != 1:
+            raise RuntimeError(f'{mode} unexpected request accounting: agent={len(agent)} expected={expected_agent}; title={len(title)} expected=1; trace={trace!r}')
         if ('LEX_PROVISIONAL_DRAFT' in run.stdout) != (mode == 'legal' and auto_repair):
             raise RuntimeError('Native auto-repair stop boundary marker mismatch')
-        return json.loads(inventory.read_text(encoding='utf-8'))
+        return {'inventory':json.loads(inventory.read_text(encoding='utf-8')),
+                'requests':{'agent':len(agent),'session_title':len(title),'total':len(trace)}}
 
 
 def main():
@@ -121,13 +126,13 @@ def main():
     try:
         if not info['ready']:
             raise RuntimeError('Pinned native DSH runtime not ready')
-        for mode in MODES:
-            report['inventories'][mode] = run_mode(mode, ROOT, opts.node, info)
-        report['inventories'] = check_inventory(report['inventories'])
-        report['native_context'] = {'status':'passed','synthetic_model':True,'assertions':['legal mode only','native step coordinates','actual retrieval result','actual task audit','latest audit supersedes previous snapshot']}
+        mode_runs = {mode:run_mode(mode, ROOT, opts.node, info) for mode in MODES}
+        report['inventories'] = check_inventory({mode:mode_runs[mode]['inventory'] for mode in MODES})
+        report['request_accounting'] = {mode:mode_runs[mode]['requests'] for mode in MODES}
+        report['native_context'] = {'status':'passed','synthetic_model':True,'assertions':['legal mode only','native step coordinates','actual retrieval result','actual task audit','latest audit supersedes previous snapshot','bounded issue graph and dependency edges in native context']}
         report['native_policy'] = run_mode('legal', ROOT, opts.node, info, budget_probe=True)
-        run_mode('legal', ROOT, opts.node, info, auto_repair=False)
-        report['native_repair'] = {'status':'passed','synthetic_model':True,'enabled_requests':8,'disabled_requests':6,'assertions':['one sourced continuation after native stop','resubmitted draft still audited','no second continuation','explicit opt-out']}
+        disabled = run_mode('legal', ROOT, opts.node, info, auto_repair=False)
+        report['native_repair'] = {'status':'passed','synthetic_model':True,'enabled_agent_requests':mode_runs['legal']['requests']['agent'],'disabled_agent_requests':disabled['requests']['agent'],'session_title_requests_per_run':1,'assertions':['one sourced continuation after native stop','resubmitted draft still audited','no second continuation','explicit opt-out','manual blockers prevent automatic continuation']}
         report.update(status='passed', real_host=True)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         report['error'] = str(error)

@@ -46,6 +46,8 @@ class NativeExecutionPlanTests(unittest.TestCase):
         self.assertEqual(plan["auto_actions"], [])
         self.assertEqual(plan["manual_actions"], ["resolve_fact_gaps", "human_review_unknown_issue"])
         self.assertEqual(plan["unknown_issue_count"], 1)
+        self.assertIn("human_review_unknown_issue", [node["id"] for node in plan["nodes"]])
+        self.assertIn(["human_review_unknown_issue", "human_review"], plan["edges"])
 
     def test_formal_proof_dependencies_are_projected_without_user_labels(self):
         audit = {"issues": [], "formal_proof": {
@@ -60,6 +62,20 @@ class NativeExecutionPlanTests(unittest.TestCase):
         ])
         self.assertEqual(plan["proof_edges"], [["p1", "p2"]])
         self.assertEqual(plan["proof_unbound"], 1)
+
+
+    def test_manual_blockers_hold_automatic_actions_until_resolved(self):
+        plan = build_execution_plan(self.task(audit={"issues": [
+            {"code": "empty_draft"}, {"code": "open_questions"}
+        ]}))
+        self.assertEqual(plan["status"], "needs_human_review")
+        self.assertEqual(plan["auto_actions"], ["complete_draft"])
+        self.assertEqual(plan["manual_actions"], ["resolve_fact_gaps"])
+        revise = next(node for node in plan["nodes"] if node["id"] == "revise")
+        self.assertEqual(revise["state"], "blocked")
+        self.assertIn(["resolve_fact_gaps", "revise"], plan["edges"])
+        self.assertIn(["resolve_fact_gaps", "human_review"], plan["edges"])
+        self.assertEqual(plan["next_actions"], ["resolve_fact_gaps", "complete_draft", "human_review"])
 
     def test_completed_task_has_no_pending_human_review(self):
         plan = build_execution_plan(self.task(state="complete"))
