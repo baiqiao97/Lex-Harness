@@ -130,9 +130,11 @@ def _bridge(app, raw):
                 task = app.tasks.replace_draft(key, obj(raw.get("draft"), "草稿"))
             elif task["stage"] < 3:
                 task = app.tasks.run(key)
+        from .dsh_planning import build_execution_plan
         return {"task_id": key, "state": task["state"], "sections": task["sections"],
                 "evidence": (task["context"] or {}).get("evidence", []),
-                "issues": (task["audit"] or {}).get("issues", [])[:40]}
+                "issues": (task["audit"] or {}).get("issues", [])[:40],
+                "plan": build_execution_plan(task)}
     raise ValueError("未知的插件操作。")
 
 

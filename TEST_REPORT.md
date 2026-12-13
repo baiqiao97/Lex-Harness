@@ -195,3 +195,13 @@ Python 3.13.5，pypdf 6.21.4、defusedxml 0.7.1。`python -m unittest discover -
 
 ## DSH-first 5C.3 — 原生停止边界与有界自动修正
 5C.2 真实 DSH 合成模型 CI run 48978242998 已通过。5C.3 在原生 `agent/turn-stopping` 依据当前轮单一已提交草稿、已知审查缺口、正常停止、用户输入及预算预约一次原生 steering 续作；法学模式默认启用，`--no-auto-repair` 关闭。313/313 Python、16/16 Node 本地回归通过。新版真实宿主验收待 CI；8/6 次模型请求对照是测试预期，非实测。未实现强制最终输出验证、完整争点图调度、跨轮复原或真实能力增益。见 [5C.3](docs/DSH_FIRST_5C3.md)。
+
+
+## DSH-first 5C.4 本地回归（2026-12-13）
+
+- Python：`python -m unittest discover -s tests -q`，319/319 通过。新增 6 项 `dsh_planning` 测试，覆盖阶段 DAG、自动/人工动作隔离、未知 issue、证明依赖、完成状态及输入上限。
+- Node：`node --test tests/dsh_runtime_policy.test.mjs tests/dsh_runtime_context.test.mjs`，17/17 通过。新增执行图环路/未识别枚举拒绝测试。
+- `node --check`：Lex 插件、runtime-context、runtime-policy、合成适配器通过；Python `py_compile` 通过。
+- 环境：当前容器 Python 3.13.5、Node 22.16.0，pypdf 5.9.0（锁定依赖 6.21.4 无网络安装条件）；固定 DSH 要求 Node 24，因此本地未运行真实宿主。GitHub Actions 是宿主验收来源。
+- 上一提交 5C.3 run `49080303061`：依赖安装、doctor、Python 313 项、Node 16 项均通过；真实宿主 smoke 在 baseline 请求数断言失败（实际 4 次、预期 3 次），后续 smoke/Web 步骤跳过。5C.4 加入逐请求结构诊断，本版宿主结果待 CI。
+- 合成模型只证明接口与调度契约，不证明真实法学能力提升。

@@ -1,3 +1,14 @@
+## 当前状态：DSH-first 5C.4（2026-12-13）
+
+- 5C.1、5C.2 的真实固定宿主合成模型 CI 已通过。
+- 5C.3 CI run `49080303061` 在 smoke baseline 请求数断言处失败：实际 4 次，旧测试预期 3 次。该失败发生在真实 DSH 宿主集成流程，不能忽略；单元测试本身通过。
+- 5C.4 新增程序生成的执行 DAG，输入限于持久化任务阶段、固定 issue code 和可选 proof dependency graph；通过原生 `systemPrompt.context` 供 DSH Agent 调度，自动续作仅在无人工阻碍且存在白名单动作时触发。
+- 本地：Python 319/319，Node 17/17；真实宿主 CI 待本提交运行。真实模型增益、独立盲评、跨轮 Goal 复原及 APK 仍未完成。
+
+详见 [5C.4 设计与边界](docs/DSH_FIRST_5C4.md)。
+
+---
+
 ## 当前接续：DSH-first 5C.1
 
 5B 基线 GitHub Actions run 48971202750 已通过固定宿主、310项回归、三组工具清单及 Web 验证。5C.1 原生上下文与步骤准入已实现，312/312 Python、5/5 Node 本地契约测试通过；本版真实宿主 CI 待核验。后续优先深度专业执行链，不能以插件工具数量代替专业 Harness。详见 [5C.1](docs/DSH_FIRST_5C1.md)。历史记录保留如下。

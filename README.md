@@ -1,6 +1,6 @@
 # Lex Harness — DSH-first 研发候选
 
-**产品目标：基于完整 DeepSeek Harness 的独立法学专业发行版，不是可选法律插件或单纯工作台。** DSH 原生运行时是主程序；Python 是专业推理和资料内核。5B、5C.1、5C.2 的固定真实宿主合成模型 CI 已通过；5C.3 增加原生停止边界的单次自动草稿修正续作，待本版真实宿主 CI 验证。见 [DSH-first 5C.3](docs/DSH_FIRST_5C3.md)。
+**产品目标：基于完整 DeepSeek Harness 的独立法学专业发行版，不是可选法律插件或单纯工作台。** DSH 原生运行时是主程序；Python 是专业推理和资料内核。5B、5C.1、5C.2 的固定真实宿主合成模型 CI 已通过；5C.3 的 CI 曾暴露基线请求数断言错误，5C.4 已加入逐请求诊断并实现程序生成的争点/证明依赖执行 DAG。5C.4 真实宿主验收仍待 CI。见 [DSH-first 5C.4](docs/DSH_FIRST_5C4.md)。
 
 ## 启动
 

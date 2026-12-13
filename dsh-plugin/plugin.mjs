@@ -53,8 +53,8 @@ function tool(name, description, parameters, outputSchema, action) {
 
 const anyObject = { type: "object", additionalProperties: true };
 const taskOutput = object({ task_id: string, state: string, sections: anyObject,
-  evidence: { type: "array", items: anyObject }, issues: { type: "array", items: anyObject } },
-  ["task_id", "state", "sections", "evidence", "issues"]);
+  evidence: { type: "array", items: anyObject }, issues: { type: "array", items: anyObject }, plan: anyObject },
+  ["task_id", "state", "sections", "evidence", "issues", "plan"]);
 
 export function apply(ctx) {
   const taskTools = Boolean(process.env.LEX_DSH_TASK_SCOPE);

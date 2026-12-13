@@ -88,7 +88,7 @@ def run_mode(mode, root, node, info, *, budget_probe=False, auto_repair=True):
             *(['--max-steps','2'] if budget_probe else []), *([] if auto_repair else ['--no-auto-repair']),'--',*args]
         run = subprocess.run(command,cwd=workspace,env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=100)
         if budget_probe:
-            count = calls.read_text(encoding='utf-8').splitlines() if calls.is_file() else []
+            count = [json.loads(line) for line in calls.read_text(encoding='utf-8').splitlines()] if calls.is_file() else []
             # Some headless clients omit the cancel reason from stdout. Inspect only this
             # synthetic run's own native session files for the persisted cancellation.
             reason = 'LEX_NATIVE_STEP_BUDGET_EXHAUSTED'
@@ -96,15 +96,15 @@ def run_mode(mode, root, node, info, *, budget_probe=False, auto_repair=True):
             for file in dsh.rglob('*'):
                 if not seen and file.is_file() and file.suffix in {'.json','.jsonl','.log'} and file.stat().st_size < 2_000_000:
                     seen = reason in file.read_text(encoding='utf-8',errors='replace')
-            if count != ['call','call'] or not seen or 'LEX_NATIVE_ECOSYSTEM_OK' in run.stdout:
+            if len(count) != 2 or not seen or 'LEX_NATIVE_ECOSYSTEM_OK' in run.stdout:
                 raise RuntimeError('Native step limit did not produce exactly two requests and a recorded hook stop')
             return {'model_calls':len(count),'stop_reason':reason}
         if run.returncode or 'LEX_NATIVE_ECOSYSTEM_OK' not in run.stdout or not inventory.is_file():
             raise RuntimeError(f'{mode} native smoke failed (exit {run.returncode}); inspect locally with fixture-only credentials')
-        count = calls.read_text(encoding='utf-8').splitlines() if calls.is_file() else []
+        trace = [json.loads(line) for line in calls.read_text(encoding='utf-8').splitlines()] if calls.is_file() else []
         expected = (8 if auto_repair else 6) if mode == 'legal' else 3
-        if count != ['call'] * expected:
-            raise RuntimeError(f'{mode} unexpected model request count: {len(count)} != {expected}')
+        if len(trace) != expected:
+            raise RuntimeError(f'{mode} unexpected model request count: {len(trace)} != {expected}; trace={trace!r}')
         if ('LEX_PROVISIONAL_DRAFT' in run.stdout) != (mode == 'legal' and auto_repair):
             raise RuntimeError('Native auto-repair stop boundary marker mismatch')
         return json.loads(inventory.read_text(encoding='utf-8'))
