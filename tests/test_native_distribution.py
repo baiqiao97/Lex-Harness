@@ -97,6 +97,16 @@ class NativeDistributionTests(unittest.TestCase):
             launcher.prepare(self.root,self.options('--workspace',str(a),'--seed-skills'),self.patch_path,{})
         self.assertEqual(dest.read_text(),'user custom')
 
+    def test_repair_toggle_is_legal_only_and_does_not_inherit_hidden_state(self):
+        _,_,env=launcher.prepare(self.root,self.options(),self.patch_path,{'LEX_NATIVE_AUTO_REPAIR':'0'})
+        self.assertEqual(env['LEX_NATIVE_AUTO_REPAIR'],'1')
+        _,_,env=launcher.prepare(self.root,self.options('--no-auto-repair'),self.patch_path,{})
+        self.assertEqual(env['LEX_NATIVE_AUTO_REPAIR'],'0')
+        _,_,env=launcher.prepare(self.root,self.options('--mode','general'),self.patch_path,{'LEX_NATIVE_AUTO_REPAIR':'1'})
+        self.assertNotIn('LEX_NATIVE_AUTO_REPAIR',env)
+        with self.assertRaises(ValueError):
+            launcher.prepare(self.root,self.options('--mode','general','--no-auto-repair'),self.patch_path,{})
+
     def test_no_fallback_when_runtime_missing(self):
         with patch.object(launcher,'ROOT',self.root),patch.object(launcher,'runtime_info',return_value={'ready':False}),patch.object(launcher.subprocess,'call') as run:
             self.assertEqual(launcher.main([]),2);run.assert_not_called()

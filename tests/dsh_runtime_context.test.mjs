@@ -46,3 +46,31 @@ test('bounded task tracking and stale tool results are conservative',()=>{
   p.observe(s,event('tool/call',{turn:1,step:1,name:'lex_search',callId:'late'}));p.observe(s,event('step/end',{turn:1,step:1}));p.observe(s,event('tool/result',{turn:1,step:1,message:{role:'tool',toolCallId:'late',content:[{type:'text',text:'{"scope":"explicit_source_ids","items":[]}'}]}}));
   assert.doesNotMatch(p.render(s,2),/latest_search_hits/);
 });
+
+function stop(p,s,step=2,kind='stop',turn=1){
+  p.observe(s,event('assistant/message',{turn,step,stream:[{type:'chunk',chunk:{type:'finish',reason:{kind}}}]}));
+  p.observe(s,event('step/end',{turn,step}));
+}
+function draftFixture(body=task('a')){const p=createProjection(),s={};start(p,s);result(p,s,'lex_submit_draft',body);stop(p,s);return {p,s};}
+test('deterministic single reservation only for a submitted actionable draft at native normal stop',()=>{
+  const {p,s}=draftFixture();assert.deepEqual(p.reserveRepair(s,1,5),{codes:['empty_draft'],remaining:3});
+  assert.equal(p.reserveRepair(s,1,24),null);assert.match(p.render(s,24),/native_repair_dispatches=1/);
+  start(p,s,2);assert.equal(p.reserveRepair(s,2,24),null);
+});
+test('no continuation for insufficient budget, unresolved-only or approved tasks',()=>{
+  for(const body of [task('a','awaiting_review',[]),task('a','unverified',[{code:'open_questions'}]),task('a','unverified',[{code:'unknown'},{code:'empty_draft'}])]){
+    const {p,s}=draftFixture(body);assert.equal(p.reserveRepair(s,1,24),null);
+  }
+  const {p,s}=draftFixture();assert.equal(p.reserveRepair(s,1,4),null);assert.deepEqual(p.reserveRepair(s,1,0),{codes:['empty_draft'],remaining:null});
+});
+test('no repair on initial task, another case, new user input or failed/truncated request',()=>{
+  const p=createProjection(),s={};start(p,s);result(p,s,'lex_start_task',task('a'));stop(p,s);assert.equal(p.reserveRepair(s,1,24),null);
+  for(const mutate of [
+    (p,s)=>result(p,s,'lex_resume_task',task('b'),{step:3}),
+    (p,s)=>p.observe(s,event('user/message',{source:{kind:'user'}})),
+    (p,s)=>result(p,s,'lex_search',{}, {step:3,error:true}),
+    (p,s)=>stop(p,s,3,'max-tokens'),
+    (p,s)=>p.observe(s,event('assistant/attempt',{turn:1,step:3})),
+    (p,s)=>result(p,s,'lex_resume_task',task('a'),{step:3})
+  ]){const {p,s}=draftFixture();mutate(p,s);assert.equal(p.reserveRepair(s,1,24),null);}
+});

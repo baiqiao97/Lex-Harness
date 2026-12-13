@@ -1,10 +1,10 @@
 # Lex Harness — DSH-first 研发候选
 
-**产品目标：基于完整 DeepSeek Harness 的独立法学专业发行版，不是可选法律插件或单纯工作台。** DSH 原生运行时是主程序；Python 是专业推理和资料内核。5B 原生工具及 Web 宿主基线已通过 CI；5C.1 已加入原生法学上下文与步骤准入策略，仍待本版真实宿主复验。见 [DSH-first 5C.1](docs/DSH_FIRST_5C1.md)。
+**产品目标：基于完整 DeepSeek Harness 的独立法学专业发行版，不是可选法律插件或单纯工作台。** DSH 原生运行时是主程序；Python 是专业推理和资料内核。5B、5C.1、5C.2 的固定真实宿主合成模型 CI 已通过；5C.3 增加原生停止边界的单次自动草稿修正续作，待本版真实宿主 CI 验证。见 [DSH-first 5C.3](docs/DSH_FIRST_5C3.md)。
 
 ## 启动
 
-先阅读 [DSH-first 5A](docs/DSH_FIRST_5A.md)。桌面便携候选需要 Python 3.11+，以及匹配的 Node/npm 和固定 DSH 依赖。执行 install.cmd / sh install.sh 安装 Python 内核，然后 start.cmd install-runtime / sh start.sh install-runtime 安装固定原生宿主；start.cmd / sh start.sh 默认启动 DSH 法学模式。源码根使用 launch.sh / launch.cmd（先在根目录建 .venv 并安装项目）。`doctor` 检查准备情况。5B 已在 Linux CI 实装 DSH；本版新策略和各平台发行仍须独立验收。
+先阅读 [DSH-first 5A](docs/DSH_FIRST_5A.md)。桌面便携候选需要 Python 3.11+，以及匹配的 Node/npm 和固定 DSH 依赖。执行 install.cmd / sh install.sh 安装 Python 内核，然后 start.cmd install-runtime / sh start.sh install-runtime 安装固定原生宿主；start.cmd / sh start.sh 默认启动 DSH 法学模式。源码根使用 launch.sh / launch.cmd（先在根目录建 .venv 并安装项目）。`doctor` 检查准备情况。5B 已在 Linux CI 实装 DSH；本版新策略和各平台发行仍须独立验收。默认法学模式允许有界自动修正，可用 `--no-auto-repair` 关闭；它不是最终输出审核门。
 
 `lex-harness` 指向原生发行启动器，`lex-kernel` 或 `python -m lex_harness` 保留旧内核 CLI；`start-workbench` 是辅助工作台而非主程序。旧手机入口仍为辅助功能，不是独立 Android APK。以下旧文档中的启动命令如有冲突，以 DSH-first 5A 为准。
 

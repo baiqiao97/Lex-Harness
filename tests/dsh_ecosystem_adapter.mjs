@@ -16,17 +16,27 @@ class Transport extends LlmAdapter {
     yield {type:'block-end',index:0,block:{type:'tool-call',id,name,arguments:parameters}};
     yield {type:'finish',reason:{kind:'tool-calls'}};
   }
+  async *answer(text) {
+    yield {type:'block-start',index:0,blockType:'text'};
+    yield {type:'text-delta',index:0,text};
+    yield {type:'block-end',index:0,block:{type:'text',text}};
+    yield {type:'finish',reason:{kind:'stop'}};
+  }
   async *stream(options) {
     const results = options.messages.filter(m=>m.role==='tool');
     const tools = (options.tools || []).map(t=>t.name).sort();
+    const completed=this.requests || 0; this.requests=completed+1;
+    appendFileSync(process.env.LEX_ECOSYSTEM_CALLS, 'call\n');
     const legal = process.env.LEX_ECOSYSTEM_MODE === 'legal';
+    const autoRepair = legal && process.env.LEX_ECOSYSTEM_AUTO_REPAIR !== '0';
+    const repairs=options.messages.filter(m=>m.role==='user'&&m.source?.kind==='lex-review-continuation');
+    if(repairs.length>1||(!autoRepair&&repairs.length))throw new Error('Unexpected automatic continuation');
     const snapshots = options.messages.filter(m=>m.role==='user').flatMap(m=>m.content.filter(p=>p.type==='text').map(p=>p.text)).filter(t=>t.includes('Lex current-turn verification state v1'));
     const latest = snapshots.at(-1) || '';
     if (!legal && snapshots.length) throw new Error('Dynamic Lex context leaked into native/general mode');
-    if (legal && (!latest || !latest.includes('completed_steps='+results.length+';'))) throw new Error('Native dynamic context step coordinate incorrect: '+results.length);
+    if (legal && (!latest || !latest.includes('completed_steps='+completed+';'))) throw new Error('Native dynamic context step coordinate incorrect: '+completed);
     const markerPresent = JSON.stringify(options.messages).includes('Lex legal reasoning protocol v1');
     if (!results.length && markerPresent !== legal) throw new Error('Incorrect native policy prompt visibility');
-    if (process.env.LEX_ECOSYSTEM_BUDGET_PROBE === '1') appendFileSync(process.env.LEX_ECOSYSTEM_CALLS, 'call\n');
     const names = ['lex_search','lex_check_citation','lex_start_task','lex_submit_draft','lex_resume_task'];
     if (!results.length) {
       if (!tools.includes('read') || !tools.includes('ecosystem_probe')) throw new Error('Missing native/extension tool');
@@ -52,13 +62,21 @@ class Transport extends LlmAdapter {
         yield* this.call('legal-draft','lex_submit_draft',{task_id:task.task_id,draft:{claims:[],counterarguments:[],assumptions:[],open_questions:[]}});return;
       }
       const revised=JSON.parse(result(4));
-      if (revised.issues.some(i=>i.code==='open_questions')||latest.includes('open_questions')||!latest.includes('empty_draft')) throw new Error('Latest audit did not replace previous gaps');
+      if (results.length===5) {
+        if (revised.issues.some(i=>i.code==='open_questions')||latest.includes('open_questions')||!latest.includes('empty_draft')) throw new Error('Latest audit did not replace previous gaps');
+        if(autoRepair && repairs.length===0){yield* this.answer('LEX_PROVISIONAL_DRAFT');return;}
+        if(autoRepair){
+          if(!latest.includes('native_repair_dispatches=1')||!JSON.stringify(repairs[0].content).includes('empty_draft'))throw new Error('Native review continuation missing structured defects');
+          yield* this.call('legal-repair','lex_submit_draft',{task_id:task.task_id,draft:{claims:[],counterarguments:[],assumptions:[],open_questions:['缺少必要事实，仍待核对。']}});return;
+        }
+      }
+      if(results.length===6){
+        const again=JSON.parse(result(5));
+        if(!autoRepair||repairs.length!==1||!again.issues.some(i=>i.code==='empty_draft')||!latest.includes('native_repair_dispatches=1')||!latest.includes('open_questions'))throw new Error('Repair result or bounded continuation incorrect');
+      }
     }
-    if (results.length!==(legal?5:2)) throw new Error('Unexpected tool sequence');
-    yield {type:'block-start',index:0,blockType:'text'};
-    yield {type:'text-delta',index:0,text:marker};
-    yield {type:'block-end',index:0,block:{type:'text',text:marker}};
-    yield {type:'finish',reason:{kind:'stop'}};
+    if (results.length!==(legal?(autoRepair?6:5):2)) throw new Error('Unexpected tool sequence');
+    yield* this.answer(marker);
   }
 }
 export function apply(ctx) {ctx.llm.registerAdapter(['lex-ecosystem'],new Transport());}

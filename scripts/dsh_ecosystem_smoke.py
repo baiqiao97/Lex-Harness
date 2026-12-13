@@ -47,7 +47,7 @@ def isolated_env(temp):
     return env
 
 
-def run_mode(mode, root, node, info, *, budget_probe=False):
+def run_mode(mode, root, node, info, *, budget_probe=False, auto_repair=True):
     with tempfile.TemporaryDirectory(prefix='lex-ecosystem-') as directory:
         temp = Path(directory)
         env = isolated_env(temp)
@@ -74,6 +74,9 @@ def run_mode(mode, root, node, info, *, budget_probe=False):
             app.knowledge.attest(source, 'Synthetic compatibility fixture only')
             env['LEX_DSH_SOURCE_IDS'] = source
         calls = temp/'calls.txt'
+        env.update(LEX_ECOSYSTEM_CALLS=str(calls), LEX_ECOSYSTEM_AUTO_REPAIR='1' if auto_repair else '0')
+        if not auto_repair and mode != 'legal':
+            raise ValueError('Auto-repair opt-out probe requires legal mode')
         if budget_probe:
             if mode != 'legal':
                 raise ValueError('Budget probe requires legal mode')
@@ -82,7 +85,7 @@ def run_mode(mode, root, node, info, *, budget_probe=False):
         command = [node, info['binary'], 'headless', *args] if mode == 'baseline' else [
             sys.executable,'-m','lex_harness.distribution','--node',node,'--mode',mode,'--profile','headless',
             '--workspace',str(workspace),'--data',str(data),'--dsh-home',str(dsh),
-            *(['--max-steps','2'] if budget_probe else []),'--',*args]
+            *(['--max-steps','2'] if budget_probe else []), *([] if auto_repair else ['--no-auto-repair']),'--',*args]
         run = subprocess.run(command,cwd=workspace,env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=100)
         if budget_probe:
             count = calls.read_text(encoding='utf-8').splitlines() if calls.is_file() else []
@@ -98,6 +101,12 @@ def run_mode(mode, root, node, info, *, budget_probe=False):
             return {'model_calls':len(count),'stop_reason':reason}
         if run.returncode or 'LEX_NATIVE_ECOSYSTEM_OK' not in run.stdout or not inventory.is_file():
             raise RuntimeError(f'{mode} native smoke failed (exit {run.returncode}); inspect locally with fixture-only credentials')
+        count = calls.read_text(encoding='utf-8').splitlines() if calls.is_file() else []
+        expected = (8 if auto_repair else 6) if mode == 'legal' else 3
+        if count != ['call'] * expected:
+            raise RuntimeError(f'{mode} unexpected model request count: {len(count)} != {expected}')
+        if ('LEX_PROVISIONAL_DRAFT' in run.stdout) != (mode == 'legal' and auto_repair):
+            raise RuntimeError('Native auto-repair stop boundary marker mismatch')
         return json.loads(inventory.read_text(encoding='utf-8'))
 
 
@@ -117,6 +126,8 @@ def main():
         report['inventories'] = check_inventory(report['inventories'])
         report['native_context'] = {'status':'passed','synthetic_model':True,'assertions':['legal mode only','native step coordinates','actual retrieval result','actual task audit','latest audit supersedes previous snapshot']}
         report['native_policy'] = run_mode('legal', ROOT, opts.node, info, budget_probe=True)
+        run_mode('legal', ROOT, opts.node, info, auto_repair=False)
+        report['native_repair'] = {'status':'passed','synthetic_model':True,'enabled_requests':8,'disabled_requests':6,'assertions':['one sourced continuation after native stop','resubmitted draft still audited','no second continuation','explicit opt-out']}
         report.update(status='passed', real_host=True)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         report['error'] = str(error)

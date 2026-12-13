@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { apply, parseStepLimit, POLICY_MARKER, STOP_REASON } from '../dsh-plugin/runtime-policy.mjs';
+import { apply, parseStepLimit, POLICY_MARKER, STOP_REASON, REPAIR_SOURCE } from '../dsh-plugin/runtime-policy.mjs';
 
 function setup(limit) {
   const prior = process.env.LEX_NATIVE_MAX_STEPS;
@@ -37,4 +37,24 @@ test('abort is respected before downstream hook; invalid coordinates fail',async
   const f=setup(2);const ac=new AbortController();ac.abort(new Error('cancelled'));let called=false;
   const next=async()=>{called=true;}; await assert.rejects(f.hook({...f,step:1,signal:ac.signal},next),/cancelled/);
   await assert.rejects(f.hook({...f,step:0},next),/Invalid native step/);assert.equal(called,false);
+});
+
+function repairFixture(limit=24, enabled='1'){
+  const old=process.env.LEX_NATIVE_AUTO_REPAIR;process.env.LEX_NATIVE_AUTO_REPAIR=enabled;
+  let f;try{f=setup(limit);}finally{if(old===undefined)delete process.env.LEX_NATIVE_AUTO_REPAIR;else process.env.LEX_NATIVE_AUTO_REPAIR=old;}
+  const session={},messages=[];Object.assign(f.agent,{session,inbox:{nextStep:[],nextTurn:[]},steer:m=>messages.push(m)});
+  const emit=(type,data)=>f.handlers['session/event'](session,{type,data});
+  emit('turn/start',{turn:1});emit('tool/call',{turn:1,step:1,name:'lex_submit_draft',callId:'id'});
+  emit('tool/result',{turn:1,step:1,message:{role:'tool',toolCallId:'id',content:[{type:'text',text:JSON.stringify({task_id:'private-task',state:'unverified',evidence:[{text:'private-source'}],issues:[{code:'empty_draft'}]})}]}});
+  emit('step/end',{turn:1,step:1});emit('assistant/message',{turn:1,step:2,stream:[{type:'chunk',chunk:{type:'finish',reason:{kind:'stop'}}}]});emit('step/end',{turn:1,step:2});
+  return {...f,messages,stop:()=>f.handlers['agent/turn-stopping']?.({agent:f.agent,turn:1,signal:f.signal})};
+}
+test('native stop hook schedules exactly one identified non-human continuation, without source text',()=>{
+  const f=repairFixture();f.stop();f.stop();assert.equal(f.messages.length,1);
+  const m=f.messages[0];assert.equal(m.role,'user');assert.equal(m.source.kind,REPAIR_SOURCE);assert.match(m.id,/^[a-f0-9-]{36}$/);
+  assert.match(m.content[0].text,/empty_draft/);assert.doesNotMatch(m.content[0].text,/private-task|private-source/);
+});
+test('queued work, opt-out and budget take precedence over auto-repair',()=>{
+  for(const key of ['nextStep','nextTurn']){const f=repairFixture();f.agent.inbox[key].push({});f.stop();assert.equal(f.messages.length,0);}
+  for(const f of [repairFixture(4),repairFixture(24,'0')]){f.stop();assert.equal(f.messages.length,0);}
 });
